@@ -2,10 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Calendar, MapPin, Timer, Tag, Clock, BarChart3, Share2, ArrowUpRight } from "lucide-react";
-import { formatDateShort, getRaceTypeLabel, daysUntilLabel, getRaceBadgeClass, getRaceDotClass, getRaceGradient } from "@/lib/utils";
+import {
+  ArrowUpRight,
+  BarChart3,
+  Calendar,
+  Clock,
+  MapPin,
+  Share2,
+  Tag,
+} from "lucide-react";
+import { daysUntilLabel, formatDateShort } from "@/lib/utils";
+import { dateParts, placeLabel, raceTypeCode } from "@/lib/program";
 import RaceResultForm from "./RaceResultForm";
 
 export interface RaceCardRace {
@@ -30,36 +38,18 @@ interface RaceCardProps {
   index?: number;
 }
 
-const UNKNOWN_LOCATIONS = new Set(["", "por determinar", "desconocido", "-"]);
-
 /**
- * "Otra" es el valor centinela del scraper cuando no deduce la provincia.
- * No es una provincia ni un topónimo: mostrarlo como si lo fuera confunde.
+ * Hoja de programa: códigos de disciplina y cifras tabulares en vez de
+ * tarjeta de catálogo. Conserva compare, share, tiempo e inscripción.
  */
-const UNKNOWN_PROVINCES = new Set(["", "otra", "otra provincia", "desconocido", "-"]);
-
-function isUnknown(value: string | null | undefined): boolean {
-  return UNKNOWN_LOCATIONS.has((value || "").trim().toLowerCase());
-}
-
 export default function RaceCard({ race, index = 0 }: RaceCardProps) {
   const router = useRouter();
   const [showForm, setShowForm] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [imageError, setImageError] = useState(false);
 
-  const showImage = Boolean(race.image) && !imageError;
-
-  // Si el scraper no devolvió ciudad, mostramos la provincia en su lugar.
-  // Y si tampoco se conoce la provincia, decimos que está por confirmar en vez
-  // de imprimir "Otra" como si fuera un lugar.
-  const provinceKnown = !UNKNOWN_PROVINCES.has((race.province || "").trim().toLowerCase());
-  const isUnknownLocation = isUnknown(race.location);
-  const locationLabel = isUnknownLocation
-    ? provinceKnown
-      ? race.province
-      : "Ubicación por confirmar"
-    : race.location;
+  const type = raceTypeCode(race.type);
+  const date = dateParts(race.date);
+  const locationLabel = placeLabel(race.location, race.province);
 
   function handleShare(e: React.MouseEvent) {
     e.preventDefault();
@@ -94,10 +84,10 @@ export default function RaceCard({ race, index = 0 }: RaceCardProps) {
   return (
     <>
       <article
-        className="card-premium group relative flex flex-col overflow-hidden animate-fade-in-up h-full"
+        className="program-sheet group relative flex flex-col animate-fade-in-up h-full border-l-[3px] border-l-border hover:border-l-primary"
         style={{ animationDelay: `${index * 60}ms` }}
       >
-        {/* Enlace "stretched": cubre toda la tarjeta sin anidar <a> dentro de <a>. */}
+        {/* Enlace "stretched": cubre toda la hoja sin anidar <a> dentro de <a>. */}
         <Link
           href={`/carrera/${race.slug}`}
           className="absolute inset-0 z-0"
@@ -106,126 +96,83 @@ export default function RaceCard({ race, index = 0 }: RaceCardProps) {
           <span className="sr-only">{race.name}</span>
         </Link>
 
-        {showImage && (
-          <div className="relative aspect-[16/9] bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0">
-            <Image
-              src={race.image as string}
-              alt={race.name}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-              className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
-              onError={() => setImageError(true)}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/10" />
-            <span className={`absolute bottom-3 left-3 ${getRaceBadgeClass(race.type)}`}>
-              <span className={getRaceDotClass(race.type)} />
-              {getRaceTypeLabel(race.type)}
-            </span>
-            {race.status === "CANCELADA" ? (
-              <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-black/60 backdrop-blur text-red-600 dark:text-red-400 shadow-sm">
-                Cancelada
+        <div className="flex flex-1 flex-col p-5">
+          <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className={`program-code ${type.tone}`} title={type.label}>
+                {type.code}
               </span>
-            ) : race.status === "INSCRIPCIONES_ABIERTAS" ? (
-              <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-black/60 backdrop-blur text-emerald-600 dark:text-emerald-400 shadow-sm">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+              <div className="flex flex-col leading-none">
+                <span className="text-[10px] font-bold tracking-[0.18em] text-text-secondary">
+                  {date.month}
                 </span>
-                Inscripciones abiertas
-              </span>
-            ) : null}
-          </div>
-        )}
-
-        {!showImage && (
-          <div
-            className={`h-20 bg-gradient-to-br ${getRaceGradient(race.type)} opacity-90 flex items-center justify-center px-4 shrink-0`}
-          >
-            <span className="text-white/80 text-sm font-semibold tracking-wide truncate">
-              {race.name}
-            </span>
-          </div>
-        )}
-
-        <div className={`flex flex-1 flex-col ${showImage ? "p-5" : "px-5 pt-4 pb-5"}`}>
-          {!showImage && (
-            <div className="flex items-center justify-between mb-3.5">
-              <span className={getRaceBadgeClass(race.type)}>
-                <span className={getRaceDotClass(race.type)} />
-                {getRaceTypeLabel(race.type)}
-              </span>
-              <div className="flex items-center gap-2">
-                {race.status === "CANCELADA" ? (
-                  <span className="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700 dark:bg-red-950/30 dark:text-red-300">
-                    Cancelada
-                  </span>
-                ) : race.status === "INSCRIPCIONES_ABIERTAS" ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    Abiertas
-                  </span>
-                ) : null}
-                {race.distance && (
-                  <span className="text-xs font-semibold text-text-tertiary">{race.distance}</span>
-                )}
+                <span className="text-3xl font-extrabold tabular leading-none mt-1">{date.day}</span>
               </div>
             </div>
-          )}
-
-          <h3 className="font-bold text-text-primary text-[15px] leading-snug mb-4 line-clamp-2 group-hover:text-primary-light transition-colors">
-            {race.name}
-          </h3>
-
-          <div className="space-y-2 mb-5">
-            <div className="flex items-center gap-2 text-xs text-text-secondary flex-wrap">
-              <Calendar size={13} className="shrink-0 text-text-tertiary" />
-              <span className="font-medium">{formatDateShort(race.date)}</span>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-50 text-primary text-[11px] font-semibold">
+            <div className="flex flex-col items-end gap-1.5 shrink-0">
+              {race.status === "CANCELADA" ? (
+                <span className="chip !text-error !border-error">Cancelada</span>
+              ) : race.status === "INSCRIPCIONES_ABIERTAS" ? (
+                <span className="chip !text-success !border-success">Abiertas</span>
+              ) : null}
+              <span className="text-[11px] font-bold uppercase tracking-wide text-text-tertiary">
                 {daysUntilLabel(race.date)}
               </span>
+            </div>
+          </div>
+
+          <h3 className="mt-4 font-extrabold text-text-primary text-lg leading-snug line-clamp-2 tracking-[-0.02em] group-hover:text-primary transition-colors">
+            {race.name}
+          </h3>
+          <p className="mt-1 text-xs text-text-secondary">
+            {type.label}
+            {race.distance ? ` · ${race.distance}` : " · distancia por confirmar"}
+          </p>
+
+          <div className="mt-4 space-y-2 text-xs text-text-secondary">
+            <div className="flex items-center gap-2">
+              <Calendar size={13} className="shrink-0 text-text-tertiary" aria-hidden="true" />
+              <span>{formatDateShort(race.date)}</span>
               {race.time && (
                 <>
-                  <span className="text-text-tertiary">·</span>
-                  <Timer size={13} className="shrink-0 text-text-tertiary" />
-                  <span>{race.time}</span>
+                  <span className="text-text-tertiary" aria-hidden="true">·</span>
+                  <Clock size={13} className="shrink-0 text-text-tertiary" aria-hidden="true" />
+                  <span className="tabular">{race.time}</span>
                 </>
               )}
             </div>
-            <div className="flex items-center gap-2 text-xs text-text-secondary">
-              <MapPin size={13} className="shrink-0 text-text-tertiary" />
+            <div className="flex items-center gap-2">
+              <MapPin size={13} className="shrink-0 text-text-tertiary" aria-hidden="true" />
               <span className="truncate">{locationLabel}</span>
             </div>
-            {race.price && (
-              <div className="flex items-center gap-2 text-xs text-text-secondary">
-                <Tag size={13} className="shrink-0 text-text-tertiary" />
-                <span>{race.price}</span>
-              </div>
-            )}
+            <div className="flex items-center gap-2">
+              <Tag size={13} className="shrink-0 text-text-tertiary" aria-hidden="true" />
+              <span className={race.price ? "" : "text-text-tertiary"}>
+                {race.price || "Precio por confirmar"}
+              </span>
+            </div>
           </div>
 
-          {/* mt-auto empuja el pie al fondo: todas las tarjetas alinean sus acciones. */}
-          <div className="flex items-center justify-between gap-2 pt-3.5 border-t hairline mt-auto relative z-10">
-            <span className="text-xs font-medium text-text-tertiary truncate">
-              {provinceKnown ? race.province : "Sin provincia"}
+          <div className="flex items-center justify-between gap-2 mt-auto pt-4 border-t border-border relative z-10">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-text-tertiary truncate">
+              {locationLabel}
             </span>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <button
                 onClick={handleCompare}
                 title="Comparar"
                 aria-label={`Comparar ${race.name}`}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-text-secondary hover:text-primary hover:bg-primary-50 dark:hover:bg-white/5 cursor-pointer transition-colors"
+                className="p-1.5 text-text-secondary hover:text-primary transition-colors cursor-pointer"
               >
-                <BarChart3 size={13} />
-                <span className="hidden md:inline">Comparar</span>
+                <BarChart3 size={14} />
               </button>
               <button
                 onClick={handleShare}
                 title="Compartir"
                 aria-label={`Compartir ${race.name}`}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-text-secondary hover:text-primary hover:bg-primary-50 dark:hover:bg-white/5 cursor-pointer transition-colors"
+                className="p-1.5 text-text-secondary hover:text-primary transition-colors cursor-pointer"
               >
-                <Share2 size={13} />
-                <span className="hidden md:inline">Compartir</span>
+                <Share2 size={14} />
               </button>
               <button
                 onClick={(e) => {
@@ -234,10 +181,11 @@ export default function RaceCard({ race, index = 0 }: RaceCardProps) {
                   setShowForm(true);
                 }}
                 title={success ? "Tiempo registrado" : "Registrar tiempo"}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-text-secondary hover:text-primary hover:bg-primary-50 dark:hover:bg-white/5 cursor-pointer transition-colors"
+                aria-label={`Registrar tiempo de ${race.name}`}
+                className="p-1.5 text-text-secondary hover:text-primary transition-colors cursor-pointer"
               >
-                <Clock size={13} />
-                <span className="hidden md:inline">{success ? "Registrado ✓" : "Tiempo"}</span>
+                <Clock size={14} />
+                {success && <span className="sr-only">Registrado</span>}
               </button>
               {race.url && (
                 <a
@@ -245,10 +193,9 @@ export default function RaceCard({ race, index = 0 }: RaceCardProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold text-white bg-brand-gradient shadow-sm hover:brightness-105 transition-all"
+                  className="ticket-tab !px-3 !py-2 !text-[11px]"
                 >
-                  <span className="hidden md:inline">Inscríbete</span>
-                  <ArrowUpRight size={13} />
+                  <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               )}
             </div>

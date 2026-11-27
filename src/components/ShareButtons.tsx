@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore, useState } from "react";
 import {
   Share2, Check, Copy, ExternalLink,
 } from "lucide-react";
@@ -39,6 +39,12 @@ const platforms = [
   },
 ];
 
+// navigator.share solo existe en el cliente: useSyncExternalStore mantiene el
+// primer render igual al del servidor y actualiza tras la hidratación.
+const subscribeNoop = () => () => {};
+const getNativeShareSnapshot = () => typeof navigator !== "undefined" && typeof navigator.share === "function";
+const getServerSnapshot = () => false;
+
 export default function ShareButtons({
   url,
   title,
@@ -52,6 +58,7 @@ export default function ShareButtons({
 }) {
   const [copied, setCopied] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const canNativeShare = useSyncExternalStore(subscribeNoop, getNativeShareSnapshot, getServerSnapshot);
   const { toast } = useToast();
 
   const text = title + (description ? ` — ${description.slice(0, 100)}` : "");
@@ -83,7 +90,7 @@ export default function ShareButtons({
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
       {/* Native share / main button */}
-      {typeof navigator !== "undefined" && typeof navigator.share !== "undefined" ? (
+      {canNativeShare ? (
         <button
           onClick={handleNativeShare}
           className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-xs font-semibold hover:bg-orange-100 dark:hover:bg-orange-900/50 transition-colors"
@@ -123,7 +130,7 @@ export default function ShareButtons({
         </>
       )}
 
-      {compact && !showMore && !(typeof navigator !== "undefined" && typeof navigator.share !== "undefined") && (
+      {compact && !showMore && !(canNativeShare) && (
         <button
           onClick={() => setShowMore(true)}
           className="w-8 h-8 rounded-lg flex items-center justify-center bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"

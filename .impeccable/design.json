@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T07:36:32Z",
+  "title": "Design System: RunHub — Guía del corredor",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Campo azul de carrera",
+        "canonical": "oklch(52% 0.265 265)",
+        "tonalRamp": ["oklch(23% 0.094 266)", "oklch(33% 0.152 266)", "oklch(41% 0.205 265)", "oklch(49% 0.245 265)", "oklch(52% 0.265 265)", "oklch(64% 0.194 269)", "oklch(77% 0.118 271)", "oklch(90% 0.051 273)"]
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Azul de pulso",
+        "canonical": "oklch(43% 0.218 265)",
+        "tonalRamp": ["oklch(19% 0.077 267)", "oklch(27% 0.125 266)", "oklch(34% 0.168 266)", "oklch(40% 0.201 265)", "oklch(43% 0.218 265)", "oklch(58% 0.157 270)", "oklch(73% 0.093 273)", "oklch(88% 0.039 274)"]
+      },
+      "primary-light": {
+        "role": "primary",
+        "displayName": "Azul claro",
+        "canonical": "oklch(63% 0.196 269)",
+        "tonalRamp": ["oklch(27% 0.068 270)", "oklch(39% 0.111 270)", "oklch(50% 0.151 270)", "oklch(59% 0.180 269)", "oklch(63% 0.196 269)", "oklch(73% 0.139 272)", "oklch(83% 0.084 273)", "oklch(92% 0.036 274)"]
+      },
+      "primary-wash": {
+        "role": "neutral",
+        "displayName": "Lavado azul tenue",
+        "canonical": "oklch(95% 0.024 270)",
+        "tonalRamp": ["oklch(38% 0.007 264)", "oklch(57% 0.014 271)", "oklch(74% 0.019 272)", "oklch(88% 0.023 272)", "oklch(95% 0.024 270)", "oklch(96% 0.017 268)", "oklch(98% 0.011 275)", "oklch(99% 0.005 258)"]
+      },
+      "primary-wash-strong": {
+        "role": "neutral",
+        "displayName": "Lavado azul intenso",
+        "canonical": "oklch(90% 0.047 271)",
+        "tonalRamp": ["oklch(36% 0.016 271)", "oklch(54% 0.027 273)", "oklch(71% 0.036 271)", "oklch(83% 0.043 271)", "oklch(90% 0.047 271)", "oklch(93% 0.034 271)", "oklch(96% 0.021 271)", "oklch(98% 0.010 273)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel de programa",
+        "canonical": "oklch(96% 0.008 91)",
+        "tonalRamp": ["oklch(39% 0.003 107)", "oklch(58% 0.005 91)", "oklch(75% 0.006 85)", "oklch(89% 0.008 91)", "oklch(96% 0.008 91)", "oklch(97% 0.007 97)", "oklch(98% 0.004 91)", "oklch(99% 0.002 68)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(19% 0.013 271)",
+        "tonalRamp": ["oklch(12% 0.004 245)", "oklch(15% 0.007 270)", "oklch(17% 0.011 276)", "oklch(18% 0.011 268)", "oklch(19% 0.013 271)", "oklch(45% 0.007 264)", "oklch(67% 0.005 271)", "oklch(86% 0.001 286)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Hoja",
+        "canonical": "oklch(98% 0.007 89)",
+        "tonalRamp": ["oklch(39% 0.003 107)", "oklch(59% 0.005 91)", "oklch(77% 0.005 78)", "oklch(91% 0.006 85)", "oklch(98% 0.007 89)", "oklch(99% 0.005 95)", "oklch(99% 0.003 85)", "oklch(100% 0.001 106)"]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Hoja al hover",
+        "canonical": "oklch(96% 0.013 87)",
+        "tonalRamp": ["oklch(39% 0.005 92)", "oklch(58% 0.007 85)", "oklch(75% 0.009 85)", "oklch(89% 0.011 90)", "oklch(96% 0.013 87)", "oklch(97% 0.010 87)", "oklch(98% 0.006 85)", "oklch(99% 0.002 68)"]
+      },
+      "surface-secondary": {
+        "role": "neutral",
+        "displayName": "Hoja secundaria",
+        "canonical": "oklch(93% 0.017 92)",
+        "tonalRamp": ["oklch(38% 0.005 92)", "oklch(56% 0.009 92)", "oklch(73% 0.013 92)", "oklch(86% 0.015 94)", "oklch(93% 0.017 92)", "oklch(95% 0.011 90)", "oklch(97% 0.008 99)", "oklch(99% 0.003 85)"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Regla",
+        "canonical": "oklch(85% 0.024 91)",
+        "tonalRamp": ["oklch(35% 0.009 98)", "oklch(51% 0.013 90)", "oklch(67% 0.018 88)", "oklch(79% 0.022 89)", "oklch(85% 0.024 91)", "oklch(89% 0.018 93)", "oklch(93% 0.011 90)", "oklch(97% 0.004 91)"]
+      },
+      "border-light": {
+        "role": "neutral",
+        "displayName": "Regla clara",
+        "canonical": "oklch(91% 0.018 89)",
+        "tonalRamp": ["oklch(37% 0.007 95)", "oklch(55% 0.011 94)", "oklch(71% 0.014 87)", "oklch(84% 0.017 92)", "oklch(91% 0.018 89)", "oklch(93% 0.013 87)", "oklch(96% 0.008 91)", "oklch(98% 0.004 91)"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Texto secundario",
+        "canonical": "oklch(41% 0.010 107)",
+        "tonalRamp": ["oklch(20% 0.002 107)", "oklch(27% 0.005 107)", "oklch(34% 0.009 107)", "oklch(38% 0.008 107)", "oklch(41% 0.010 107)", "oklch(59% 0.006 107)", "oklch(75% 0.003 106)", "oklch(89% 0.001 106)"]
+      },
+      "text-tertiary": {
+        "role": "neutral",
+        "displayName": "Texto terciario",
+        "canonical": "oklch(54% 0.014 107)",
+        "tonalRamp": ["oklch(24% 0.004 107)", "oklch(34% 0.009 107)", "oklch(43% 0.011 107)", "oklch(50% 0.012 107)", "oklch(54% 0.014 107)", "oklch(67% 0.009 107)", "oklch(80% 0.006 107)", "oklch(91% 0.003 106)"]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Verde de inscripción abierta",
+        "canonical": "oklch(51% 0.107 163)",
+        "tonalRamp": ["oklch(23% 0.041 167)", "oklch(32% 0.062 165)", "oklch(41% 0.084 163)", "oklch(48% 0.099 163)", "oklch(51% 0.107 163)", "oklch(65% 0.087 169)", "oklch(78% 0.056 172)", "oklch(90% 0.024 174)"]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Rojo de cancelación",
+        "canonical": "oklch(54% 0.190 30)",
+        "tonalRamp": ["oklch(23% 0.068 29)", "oklch(33% 0.109 30)", "oklch(43% 0.147 30)", "oklch(50% 0.175 30)", "oklch(54% 0.190 30)", "oklch(65% 0.139 27)", "oklch(77% 0.082 26)", "oklch(90% 0.035 24)"]
+      },
+      "code-media": {
+        "role": "secondary",
+        "displayName": "Violeta de media maratón",
+        "canonical": "oklch(50% 0.215 292)",
+        "tonalRamp": ["oklch(22% 0.077 295)", "oklch(32% 0.124 293)", "oklch(40% 0.165 293)", "oklch(47% 0.198 292)", "oklch(50% 0.215 292)", "oklch(63% 0.159 297)", "oklch(77% 0.097 299)", "oklch(90% 0.042 301)"]
+      },
+      "code-marcha": {
+        "role": "secondary",
+        "displayName": "Ámbar de marcha",
+        "canonical": "oklch(58% 0.125 70)",
+        "tonalRamp": ["oklch(25% 0.052 78)", "oklch(36% 0.076 73)", "oklch(46% 0.099 71)", "oklch(53% 0.116 70)", "oklch(58% 0.125 70)", "oklch(69% 0.108 79)", "oklch(81% 0.071 81)", "oklch(91% 0.031 80)"]
+      },
+      "code-orientacion": {
+        "role": "secondary",
+        "displayName": "Petrol de orientación",
+        "canonical": "oklch(51% 0.110 237)",
+        "tonalRamp": ["oklch(23% 0.042 232)", "oklch(32% 0.064 235)", "oklch(41% 0.085 237)", "oklch(48% 0.101 237)", "oklch(51% 0.110 237)", "oklch(64% 0.088 231)", "oklch(78% 0.056 228)", "oklch(90% 0.025 229)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Nombre de la próxima carrera sobre el campo azul." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección de la guía." },
+      "title": { "displayName": "Title", "purpose": "Valores de fecha, distancia y lugar." },
+      "body": { "displayName": "Body", "purpose": "Descripción y textos de acompañamiento." },
+      "label": { "displayName": "Label", "purpose": "Kickers, columnas y etiquetas de campos." }
+    },
+    "shadows": [
+      { "name": "halo-billete", "value": "0 4px 12px -6px rgb(27 77 255 / 0.55)", "purpose": "Único halo activo: refuerza el botón principal sin elevar la pieza." }
+    ],
+    "motion": [
+      { "name": "fade-in-up", "value": "0.5s ease-out", "purpose": "Entrada de hojas de programa y filas." },
+      { "name": "fade-in", "value": "0.3s ease-out", "purpose": "Aparición de contenido secundario." },
+      { "name": "scale-in", "value": "0.3s ease-out", "purpose": "Aparición de elementos puntuales." },
+      { "name": "state", "value": "0.15s ease", "purpose": "Cambios de borde, fondo y color en botones y hojas." },
+      { "name": "row-hover", "value": "0.12s ease", "purpose": "Respuesta de la fila de programa al hover." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal; campo azul con halo tenue de billete.",
+      "html": "<button class=\"ds-btn-primary\">BUSCAR CARRERAS</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #1b4dff; color: #ffffff; padding: 10px 20px; border: none; border-radius: 2px; font: 700 14px Arial, sans-serif; box-shadow: 0 4px 12px -6px rgb(27 77 255 / 0.55); cursor: pointer; transition: background 0.15s ease; } .ds-btn-primary:hover { background: #1438c4; } .ds-btn-primary:focus-visible { outline: 2px solid #1b4dff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Contorno de tinta que invierte al hover.",
+      "html": "<button class=\"ds-btn-secondary\">VER TODAS</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #12141a; padding: 10px 20px; border: 1px solid #12141a; border-radius: 2px; font: 600 14px Arial, sans-serif; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; } .ds-btn-secondary:hover { background: #12141a; color: #f4f2ec; } .ds-btn-secondary:focus-visible { outline: 2px solid #1b4dff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip de índice",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Etiqueta de filtro en mayúsculas, nunca una píldora blanda.",
+      "html": "<button class=\"ds-chip\">TRAIL</button><button class=\"ds-chip ds-chip-active\">ASFALTO</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: transparent; color: #4c4c46; border: 1px solid #d4cebd; border-radius: 2px; font: 700 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; } .ds-chip:hover { border-color: #1b4dff; color: #1b4dff; } .ds-chip-active, .ds-chip-active:hover { background: #1b4dff; border-color: #1b4dff; color: #ffffff; } .ds-chip:focus-visible { outline: 2px solid #1b4dff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo de programa",
+      "kind": "input",
+      "description": "Caja casi cuadrada con foco azul y anillo tenue.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"Nombre, ciudad o provincia\" aria-label=\"Buscar carreras\" />",
+      "css": ".ds-field { display: block; width: 100%; padding: 8px 12px; background: #fbf9f4; color: #12141a; border: 1px solid #d4cebd; border-radius: 2px; font: 400 14px Arial, sans-serif; transition: border-color 0.15s ease; } .ds-field::placeholder { color: #6f6f66; } .ds-field:focus { outline: none; border-color: #1b4dff; box-shadow: 0 0 0 2px rgb(27 77 255 / 0.18); }"
+    },
+    {
+      "name": "Hoja de programa",
+      "kind": "card",
+      "refersTo": "program-sheet",
+      "description": "Superficie de ficha; se distingue por tono y regla, no por sombra.",
+      "html": "<article class=\"ds-program-sheet\"><p class=\"ds-kicker\">PRÓXIMAMENTE</p><h3>10K de Carabanchel</h3><p>Madrid · 28 nov</p></article>",
+      "css": ".ds-program-sheet { padding: 20px; background: #fbf9f4; color: #12141a; border: 1px solid #d4cebd; border-radius: 2px; font: 400 14px Arial, sans-serif; transition: border-color 0.15s ease, background 0.15s ease; } .ds-program-sheet:hover { border-color: #1b4dff; } .ds-program-sheet h3 { margin: 8px 0 4px; font: 800 24px Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; } .ds-kicker { margin: 0; color: #6f6f66; font: 700 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.2em; }"
+    },
+    {
+      "name": "Fila del libro de carreras",
+      "kind": "custom",
+      "description": "Fila tabular de fecha, código, nombre y distancia; un solo enlace.",
+      "html": "<a class=\"ds-ledger-row\" href=\"#\"><span class=\"ds-ledger-date\">28<small>NOV</small></span><span class=\"ds-code ds-code-asfalto\">ASF</span><span class=\"ds-ledger-name\">10K de Carabanchel<em>Madrid · Asfalto</em></span><span class=\"ds-ledger-distance\">por confirmar</span></a>",
+      "css": ".ds-ledger-row { display: grid; grid-template-columns: 3.25rem 2rem 1fr 7.5rem; align-items: center; gap: 12px; padding: 12px 16px; background: transparent; color: #12141a; border-bottom: 1px solid #d4cebd; text-decoration: none; font: 400 14px Arial, sans-serif; transition: background 0.12s ease; } .ds-ledger-row:hover { background: #f6f2e9; } .ds-ledger-row:focus-visible { outline: 2px solid #1b4dff; outline-offset: 2px; } .ds-ledger-date { font: 800 24px Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; } .ds-ledger-date small { display: block; margin-top: 4px; color: #4c4c46; font: 700 10px Arial, sans-serif; letter-spacing: 0.18em; } .ds-ledger-name { min-width: 0; font-weight: 700; } .ds-ledger-name em { display: block; margin-top: 4px; color: #4c4c46; font: 400 12px Arial, sans-serif; font-style: normal; } .ds-ledger-distance { font-weight: 700; font-variant-numeric: tabular-nums; color: #12141a; }"
+    },
+    {
+      "name": "Código de disciplina",
+      "kind": "custom",
+      "description": "Cuadrado de dos rem con código de tres letras; el color siempre lleva leyenda.",
+      "html": "<span class=\"ds-code ds-code-asfalto\" title=\"Asfalto\">ASF</span>",
+      "css": ".ds-code { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 2px; color: #ffffff; font: 800 10px Arial, sans-serif; letter-spacing: 0.04em; } .ds-code-asfalto { background: #1b4dff; } .ds-code-media { background: #6d3bd1; } .ds-code-trail { background: #0f7a55; } .ds-code-marcha { background: #a86a00; } .ds-code-orientacion { background: #0b6f9e; }"
+    },
+    {
+      "name": "Pestaña de billete",
+      "kind": "custom",
+      "description": "Acción principal dentro del campo azul: tinta con mayúsculas espaciadas.",
+      "html": "<a class=\"ds-ticket-tab\" href=\"#\">ABRIR LA FICHA</a>",
+      "css": ".ds-ticket-tab { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #12141a; color: #ffffff; border-radius: 2px; font: 800 13px Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; transition: background 0.15s ease; } .ds-ticket-tab:hover { background: #000000; } .ds-ticket-tab:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Talón de acompañantes",
+      "kind": "custom",
+      "description": "Pieza perforada con borde troquelado; entrada a la guía Animar.",
+      "html": "<aside class=\"ds-animar-stub\"><p class=\"ds-kicker ds-kicker-blue\">TALÓN ACOMPAÑANTES</p><p class=\"ds-stub-question\">¿Vas a animar?</p><p class=\"ds-stub-note\">Puntos para ver pasar al pelotón y horarios estimados.</p><a class=\"ds-stub-link\" href=\"#\">Ver guía Animar</a></aside>",
+      "css": ".ds-animar-stub { position: relative; padding: 20px; background: #fbf9f4; border: 1px solid #d4cebd; border-left: 3px dashed #1b4dff; border-radius: 2px; font: 400 14px Arial, sans-serif; } .ds-animar-stub::before, .ds-animar-stub::after { content: \"\"; position: absolute; left: -8px; width: 12px; height: 12px; border-radius: 50%; background: #f4f2ec; border: 1px solid #d4cebd; } .ds-animar-stub::before { top: -7px; } .ds-animar-stub::after { bottom: -7px; } .ds-kicker-blue { color: #1b4dff; } .ds-stub-question { margin: 8px 0 4px; font-size: 16px; font-weight: 800; } .ds-stub-note { margin: 0; color: #4c4c46; font-size: 12px; line-height: 1.5; } .ds-stub-link { display: inline-block; margin-top: 12px; color: #1b4dff; font-size: 12px; font-weight: 700; text-decoration: none; } .ds-stub-link:hover { text-decoration: underline; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La guía del corredor",
+    "overview": "RunHub se parece a un programa de carreras impreso que se reparte en la salida: papel, tinta y un único campo azul que ocupa una región entera. La información se alinea en filas tabulares con reglas finas, no en tarjetas de catálogo intercambiables. La fecha es una cifra grande; la disciplina es un código de tres letras con leyenda; el lugar y la distancia son datos aceptados tal cual llegan.\n\nLa guía sirve a dos lectores a la vez. Quien corre busca fecha, distancia e inscripción de un vistazo. Quien acompaña encuentra su talón perforado —puntos para ver pasar, horarios estimados y mapa— sin salir de la misma vista. Allí donde el dato no existe, la interfaz lo dice: «por confirmar», «Precio por confirmar». Rellenar huecos con valores inventados rompería la confianza que este sistema construye.\n\nEl rechazo visual es explícito: no hay héroe de fotografía con tarjetas gemelas, no hay degradado naranja como identidad, no hay píldoras blandas para cifras ni sombras de producto. El azul es un campo, no un adorno.",
+    "keyCharacteristics": [
+      "Papel de programa, tinta y un solo azul saturado como materiales exclusivos.",
+      "Filas de libro de carreras con cifras tabulares y reglas de 1px.",
+      "Código de disciplina con leyenda: el color siempre significa algo.",
+      "Talón perforado para acompañantes como pieza recurrente e identificable.",
+      "Datos ausentes declarados, nunca estimados."
+    ],
+    "rules": [
+      { "name": "The Single Field Rule", "body": "El azul saturado ocupa regiones enteras; jamás se reparte en píldoras, chips de adorno ni degradados.", "section": "colors" },
+      { "name": "The Legend Rule", "body": "Ningún color de disciplina aparece sin su código de tres letras y su etiqueta legible.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Toda cifra —día, distancia, contadores— usa `tabular-nums` y tracking -0.02em. Nunca se disfraza con una píldora ni con un redondeo grande.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Una regla de 1px define el límite antes que una sombra. Si una superficie necesita destacar, cambia de tono de papel o cambia el borde a azul.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do alinear fecha, disciplina, nombre, lugar y distancia en columnas con reglas de 1px.",
+      "Do usar el azul (#1B4DFF) como campo o como código, con su leyenda.",
+      "Do escribir «por confirmar» cuando distancia, hora, lugar o precio no existan.",
+      "Do mantener las cifras en tabular-nums y el día en 2 dígitos.",
+      "Do conservar el talón perforado como entrada del acompañante a la misma carrera."
+    ],
+    "donts": [
+      "Don't construir la portada con foto de héroe y tarjetas gemelas.",
+      "Don't aplicar degradados de texto ni el degradado naranja heredado como identidad.",
+      "Don't convertir datos en píldoras blandas ni elevar tarjetas con sombras.",
+      "Don't usar el color de disciplina sin código y etiqueta.",
+      "Don't inventar distancia, hora, coordenadas ni precio para rellenar una fila."
+    ]
+  }
+}

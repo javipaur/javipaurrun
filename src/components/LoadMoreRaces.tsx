@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { ChevronDown, Loader2 } from "lucide-react";
-import RaceCard, { type RaceCardRace } from "./RaceCard";
+import RaceLedger, { type LedgerRace } from "./RaceLedger";
 import { useToast } from "./Toast";
 
 interface LoadMoreRacesProps {
-  races: RaceCardRace[];
+  races: LedgerRace[];
   total: number;
   page: number;
   query: string;
@@ -39,14 +39,10 @@ export default function LoadMoreRaces({ races: initialRaces, total, page: initia
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-        {races.map((race, i) => (
-          <RaceCard key={race.id} race={race} index={i} />
-        ))}
-      </div>
+      <RaceLedger races={races} />
 
       {remaining > 0 && (
-        <div className="mt-10 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <button
             onClick={loadMore}
             disabled={loading}

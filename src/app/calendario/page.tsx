@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import RaceFilters from "@/components/RaceFilters";
 import LoadMoreRaces from "@/components/LoadMoreRaces";
-import { Prisma, RaceType } from "@/generated/prisma/client";
 import { haversineKm } from "@/lib/utils";
 import { buildCalendarWhere, buildCalendarOrder, parseCalendarFilters } from "@/lib/race-filters";
 import { startOfToday } from "@/lib/time";
@@ -113,10 +112,10 @@ export default async function CalendarPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-8">
-      <div className="mb-8">
-        <p className="section-eyebrow mb-1.5">Directorio nacional</p>
+      <div className="mb-8 border-b-2 border-text-primary pb-5">
+        <p className="section-eyebrow mb-1.5">Directorio nacional · índice</p>
         <h1 className="section-title mb-2">Calendario de carreras</h1>
-        <p className="text-text-secondary text-sm">
+        <p className="text-text-secondary text-sm tabular">
           {totalFiltered} carrera{totalFiltered !== 1 ? "s" : ""} encontrada{totalFiltered !== 1 ? "s" : ""}
           {params.buscar && (
             <> para &ldquo;<span className="font-medium text-text-primary">{params.buscar}</span>&rdquo;</>
@@ -142,11 +141,9 @@ export default async function CalendarPage({ searchParams }: PageProps) {
               query={queryString}
             />
           ) : (
-            <div className="text-center py-20 card-premium px-6 animate-fade-in">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-primary-50 dark:bg-primary/10 flex items-center justify-center mb-4">
-                <SearchX size={28} className="text-primary" />
-              </div>
-              <p className="font-semibold text-text-primary mb-1.5 text-lg">No hay carreras con esos filtros</p>
+            <div className="program-sheet text-center py-16 px-6 animate-fade-in">
+              <SearchX size={28} className="text-primary mx-auto mb-4" aria-hidden="true" />
+              <p className="font-extrabold text-text-primary mb-1.5 text-lg">No hay carreras con esos filtros</p>
               <p className="text-text-secondary text-sm mb-6 max-w-sm mx-auto">
                 Prueba con otros criterios de búsqueda o vuelve a ver todas las carreras disponibles.
               </p>

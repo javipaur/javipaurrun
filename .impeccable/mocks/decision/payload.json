@@ -1,0 +1,182 @@
+{
+  "title": "Elige el mundo visual de RunHub",
+  "question": "La ruleta asignó «La guía del corredor». ¿La conservamos, tomas una alternativa o vuelves a tirar?",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "La guía del corredor",
+      "kicker": "THE ROLL",
+      "lineage": "programas y guías del corredor de carreras populares españolas",
+      "thesis": "Cada carrera es una ficha de programa con horario, distancia y zona de animación, no una tarjeta de catálogo.",
+      "palette": ["#F4F2EC", "#12141A", "#1B4DFF"],
+      "materials": ["papel de programa", "tinta tipográfica", "tablas con reglas finas", "talón perforado"],
+      "viewport": "Un plano de doble columna: rail izquierdo de fechas, gran campo azul con la próxima carrera, filas tabulares de carreras y un talón «Animar» a la derecha; la acción principal es una pestaña de billete.",
+      "risk": "Se lee como un PDF si el ritmo tabular y el campo azul son tímidos.",
+      "raised": [
+        {
+          "from": "labanotation",
+          "raise": "El tiempo es longitud: fechas y horas ocupan bandas proporcionales en la columna vertebral del calendario, no solo etiquetas."
+        },
+        {
+          "from": "saville-catalog",
+          "raise": "El color es código: una leyenda estricta de disciplinas que se descifra al pasar el cursor, nunca decoración."
+        },
+        {
+          "from": "ikeda-datamatics",
+          "raise": "Integridad numérica: distancias, kilómetros y horas en cifras tabulares, nunca en píldoras blandas."
+        }
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "cabecera RunHub", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "rail de fechas", "x": 0, "y": 1, "w": 2, "h": 8 },
+          { "label": "campo azul: próxima carrera", "x": 2, "y": 1, "w": 7, "h": 3, "accent": true },
+          { "label": "tabla de carreras", "x": 2, "y": 4, "w": 7, "h": 5 },
+          { "label": "talón Animar", "x": 9, "y": 1, "w": 3, "h": 8 },
+          { "label": "pie de programa", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "model-pick",
+      "label": "El cartel de la carrera",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "carteles de carreras populares españolas",
+      "thesis": "La home es el cartel de la próxima carrera y el calendario cuelga debajo como una serie de carteles menores.",
+      "palette": ["#F4F1E8", "#131313", "#D7261E", "#1B4DB1"],
+      "materials": ["offset", "fotografía de halftono", "bandas de color"],
+      "viewport": "Un cartel a sangre con la fecha enorme, el nombre de la carrera y la foto del pelotón; debajo, una tira de carteles pequeños por provincia.",
+      "risk": "Es también la dirección en la que caen casi todos los proyectos de esta categoría: un cartel deportivo obvious.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "cabecera", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "cartel principal", "x": 0, "y": 1, "w": 12, "h": 5, "accent": true },
+          { "label": "tira de carteles", "x": 0, "y": 6, "w": 8, "h": 3 },
+          { "label": "provincias", "x": 8, "y": 6, "w": 4, "h": 3 },
+          { "label": "pie", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-crouwel",
+      "label": "Especimen de rejilla",
+      "verdict": "competitive",
+      "lineage": "Wim Crouwel y el specimen tipográfico modular",
+      "thesis": "La fecha y la distancia se construyen celda a celda sobre una rejilla visible que también ordena el calendario.",
+      "palette": ["#FFFFFF", "#0A0A0A", "#1656E8"],
+      "materials": ["rejilla de construcción", "grotesco neutral", "letras monumentales"],
+      "viewport": "Una retícula a la vista con números enormes armados por celdas y el listado de carreras alineado a la misma medida.",
+      "case": "Gana claridad de producto: los filtros se vuelven celdas reales, pero no identifica al corredor español.",
+      "risk": "Se lee como una exposición de diseño si las carreras reales no mandan.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "cabecera", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "número construido", "x": 0, "y": 1, "w": 6, "h": 5, "accent": true },
+          { "label": "índice de celdas", "x": 6, "y": 1, "w": 6, "h": 5 },
+          { "label": "filas de carreras", "x": 0, "y": 6, "w": 12, "h": 3 },
+          { "label": "pie", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-lexicon",
+      "label": "Lexicon con hombro",
+      "verdict": "competitive",
+      "lineage": "diccionarios del siglo XIX con palabras guía y láminas",
+      "thesis": "Dos palabras guía nombran el rango visible y un índice de hombro permite saltar de provincia en provincia.",
+      "palette": ["#EEE9DA", "#111111", "#B02A1F", "#1D5B8E"],
+      "materials": ["papel sin estucar", "láminas bordeadas", "regla de cabecera"],
+      "viewport": "Una cabecera con palabras guía, un hombro con solapas de provincia, columnas de texto denso y una lámina de cartel.",
+      "case": "Gana claridad: las palabras guía y el índice resuelven la navegación por provincia mejor que un menú.",
+      "risk": "Se lee como un libro antiguo si la información de inscripción no va al frente.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "palabras guía", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "hombro de provincias", "x": 0, "y": 1, "w": 2, "h": 8, "accent": true },
+          { "label": "columnas de carreras", "x": 2, "y": 1, "w": 7, "h": 8 },
+          { "label": "lámina", "x": 9, "y": 1, "w": 3, "h": 5 },
+          { "label": "pie", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-streaming",
+      "label": "Muro de carteles",
+      "verdict": "competitive",
+      "lineage": "catálogos de streaming en filas horizontales",
+      "thesis": "Las carreras se recorren en filas por fecha; al enfocar una, crece y revela distancia, hora y botón de inscripción.",
+      "palette": ["#0B0D12", "#F2F2F2", "#1B4DFF"],
+      "materials": ["carteles a sangre", "fondo neutro profundo", "borde de foco"],
+      "viewport": "Cuatro filas de carteles horizontales; la fila activa se levanta y las demás se atenúan.",
+      "case": "Gana identificación: el cartel es el objeto que el corredor reconoce, pero esconde datos hasta el foco.",
+      "risk": "Se lee como Netflix si cada fila no está fechada y filtrable.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "cabecera", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "fila de octubre", "x": 0, "y": 1, "w": 12, "h": 2, "accent": true },
+          { "label": "fila de noviembre", "x": 0, "y": 3, "w": 12, "h": 2 },
+          { "label": "fila de diciembre", "x": 0, "y": 5, "w": 12, "h": 2 },
+          { "label": "fila de enero", "x": 0, "y": 7, "w": 12, "h": 2 },
+          { "label": "pie", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-labanotation",
+      "label": "Partitura de movimiento",
+      "verdict": "declined",
+      "lineage": "labanotación, partituras de danza",
+      "palette": ["#FFFFFF", "#111111", "#D9D9D9"],
+      "materials": ["papel de partitura", "bloques sombreados", "staff vertical"],
+      "case": "Falla en identificación y claridad: un corredor no lee una partitura para elegir carrera.",
+      "kept": "El tiempo como longitud, no como etiqueta."
+    },
+    {
+      "id": "challenger-saville",
+      "label": "Catálogo de código",
+      "verdict": "declined",
+      "lineage": "catálogos de identidad de sellos discográficos",
+      "palette": ["#0A0A0A", "#F5F5F5", "#E8452C"],
+      "materials": ["fondo mate", "códigos de color", "números de catálogo"],
+      "case": "Falla en identificación: la austeridad críptica no ayuda a quien busca inscripción abierta.",
+      "kept": "El color como código con leyenda, nunca decoración."
+    },
+    {
+      "id": "challenger-ikeda",
+      "label": "Campo de datos",
+      "verdict": "declined",
+      "lineage": "Ikeda y el arte de datos sublimados",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["códigos de barras", "monoespacio", "inversión de campo"],
+      "case": "Falla en claridad: la abstracción elimina el lugar y la fecha que el visitante necesita.",
+      "kept": "Cifras tabulares a alta densidad, sin adornos."
+    }
+  ],
+  "reroll": {
+    "registers": ["safer", "bolder"]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "El estándar de categoría",
+    "thesis": "Lo que esta categoría publica, ejecutado con oficio impecable.",
+    "palette": ["#FFFFFF", "#111827", "#2563EB"],
+    "materials": ["rejilla limpia", "fotografía de producto"],
+    "viewport": "La disposición que el visitante espera, a máxima calidad.",
+    "risk": "Indistinguible de la competencia por diseño."
+  },
+  "steer": true
+}

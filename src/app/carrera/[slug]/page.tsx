@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { formatDate, getRaceDetailColor, getRaceTypeLabel } from "@/lib/utils";
+import { formatDate, getRaceTypeLabel } from "@/lib/utils";
 import { startOfToday } from "@/lib/time";
 import { EventJsonLd } from "@/components/JsonLd";
 import RaceDetailClient from "./RaceDetailClient";
@@ -93,7 +93,6 @@ export default async function RaceDetailPage({ params }: PageProps) {
 
   const isPast = new Date(race.date) < new Date();
   const typeLabel = getRaceTypeLabel(race.type);
-  const typeColor = getRaceDetailColor(race.type);
 
   return (
     <>
@@ -122,68 +121,70 @@ export default async function RaceDetailPage({ params }: PageProps) {
         </div>
 
         <div className="px-4 sm:px-6 py-6 md:py-8">
-          <article className="card-premium overflow-hidden">
+          <article className="program-sheet overflow-hidden border-t-4 border-t-primary">
             {race.image && <RaceHeroImage src={race.image} alt={race.name} />}
 
             <div className="p-6 md:p-8">
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${typeColor}`}>
+                <span className={`type-badge type-${race.type}`} title={typeLabel}>
+                  <span className={`type-dot dot-${race.type}`} aria-hidden="true" />
                   {typeLabel}
                 </span>
                 {race.distance && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
-                    {race.distance}
-                  </span>
+                  <span className="chip !normal-case !tracking-normal tabular">{race.distance}</span>
                 )}
                 {race.status === "INSCRIPCIONES_ABIERTAS" && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5 animate-pulse" />
+                  <span className="chip !text-success !border-success">
+                    <span className="w-1.5 h-1.5 rounded-full bg-success mr-1 animate-pulse" />
                     Inscripciones abiertas
                   </span>
                 )}
                 {race.status === "CANCELADA" && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700">
-                    Cancelada
-                  </span>
+                  <span className="chip !text-error !border-error">Cancelada</span>
                 )}
               </div>
 
-              <h1 className="text-2xl md:text-4xl font-black text-gray-900 dark:text-white mb-7 leading-tight tracking-tight">
+              <h1 className="text-2xl md:text-4xl font-extrabold text-text-primary mb-7 leading-tight tracking-[-0.03em]">
                 {race.name}
               </h1>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3 text-sm text-gray-600">
-                    <Calendar size={16} className="shrink-0 text-gray-400" />
+                  <div className="flex items-center gap-3 text-sm text-text-secondary">
+                    <Calendar size={16} className="shrink-0 text-text-tertiary" />
                     <span>
                       <time dateTime={race.date.toISOString().slice(0, 10)}>{formatDate(race.date)}</time>
                     </span>
                     {race.endDate && (
-                      <span className="text-gray-400">— {formatDate(race.endDate)}</span>
+                      <span className="text-text-tertiary">— {formatDate(race.endDate)}</span>
                     )}
                   </div>
                   {race.time && (
-                    <div className="flex items-center gap-3 text-sm text-gray-600">
-                      <Clock size={16} className="shrink-0 text-gray-400" />
+                    <div className="flex items-center gap-3 text-sm text-text-secondary tabular">
+                      <Clock size={16} className="shrink-0 text-text-tertiary" />
                       <span>{race.time}</span>
                     </div>
                   )}
-                  <div className="flex items-center gap-3 text-sm text-gray-600">
-                    <MapPin size={16} className="shrink-0 text-gray-400" />
+                  <div className="flex items-center gap-3 text-sm text-text-secondary">
+                    <MapPin size={16} className="shrink-0 text-text-tertiary" />
                     <span>{race.location}, {race.province}</span>
                   </div>
                 </div>
                 <div className="space-y-3">
-                  {race.price && (
-                    <div className="flex items-center gap-3 text-sm text-gray-600">
-                      <Tag size={16} className="shrink-0 text-gray-400" />
+                  {race.price ? (
+                    <div className="flex items-center gap-3 text-sm text-text-secondary">
+                      <Tag size={16} className="shrink-0 text-text-tertiary" />
                       <span>{race.price}</span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-3 text-sm text-text-tertiary">
+                      <Tag size={16} className="shrink-0" />
+                      <span>Precio por confirmar</span>
                     </div>
                   )}
                   {race.source && (
-                    <div className="flex items-center gap-3 text-sm text-gray-600">
-                      <ExternalLink size={16} className="shrink-0 text-gray-400" />
+                    <div className="flex items-center gap-3 text-sm text-text-tertiary">
+                      <ExternalLink size={16} className="shrink-0" />
                       <span>Fuente: {race.source}</span>
                     </div>
                   )}
@@ -207,11 +208,11 @@ export default async function RaceDetailPage({ params }: PageProps) {
               <div className="mb-8">
                 <p className="section-eyebrow mb-2">Descripción</p>
                 {race.description ? (
-                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed whitespace-pre-wrap">
+                  <p className="text-text-secondary text-sm leading-relaxed whitespace-pre-wrap">
                     {race.description}
                   </p>
                 ) : (
-                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     {race.name} se celebra el {formatDate(race.date)} en {race.location} ({race.province}).
                     {race.distance ? ` La prueba tiene una distancia de ${race.distance}.` : ""}{" "}
                     Consulta la información oficial del organizador para horarios, recorrido y detalles de la inscripción.
@@ -220,36 +221,37 @@ export default async function RaceDetailPage({ params }: PageProps) {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link
                     href={`/calendario?tipo=${encodeURIComponent(race.type)}`}
-                    className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:border-orange-700"
+                    className="chip !normal-case !tracking-normal !text-xs !text-primary !border-primary"
                   >
                     Más {typeLabel.toLowerCase()}
                   </Link>
                   <Link
                     href={`/calendario?provincia=${encodeURIComponent(race.province)}`}
-                    className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:border-orange-700"
+                    className="chip !normal-case !tracking-normal !text-xs"
                   >
                     Más en {race.province}
                   </Link>
                   {race.latitude != null && race.longitude != null && (
-                    <Link
-                      href="/mapa"
-                      className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:border-orange-700"
-                    >
+                    <Link href="/mapa" className="chip !normal-case !tracking-normal !text-xs">
                       Ver en mapa
                     </Link>
                   )}
                 </div>
               </div>
 
-              <SpectatorGuide
-                raceName={race.name}
-                distance={race.distance}
-                startTime={race.time}
-                latitude={race.latitude}
-                longitude={race.longitude}
-                location={`${race.location}, ${race.province}`}
-                points={spectatorPoints}
-              />
+              {/* Talón del acompañante: la guía Animar sigue siendo la misma. */}
+              <section id="animar" className="animar-stub mt-2 scroll-mt-24" aria-label="Guía para animar">
+                <p className="program-kicker !text-primary mb-3">Talón acompañantes · Animar</p>
+                <SpectatorGuide
+                  raceName={race.name}
+                  distance={race.distance}
+                  startTime={race.time}
+                  latitude={race.latitude}
+                  longitude={race.longitude}
+                  location={`${race.location}, ${race.province}`}
+                  points={spectatorPoints}
+                />
+              </section>
 
               <RaceDetailClient race={race} />
             </div>

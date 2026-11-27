@@ -1,40 +1,53 @@
 @import "tailwindcss";
 
+/* ============================================
+   Guía del corredor — papel, tinta y un solo campo azul
+   ============================================ */
+
 @theme inline {
-  --color-background: #f6f7fb;
-  --color-foreground: #0d0e13;
-  --color-primary: #ff4d00;
-  --color-primary-dark: #e84300;
-  --color-primary-light: #ff7a47;
-  --color-primary-50: #fff4ef;
-  --color-primary-100: #ffe6db;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f7f8fc;
-  --color-surface-secondary: #eef0f6;
-  --color-border: #e7e9f0;
-  --color-border-light: #f1f2f7;
-  --color-text-primary: #0d0e13;
-  --color-text-secondary: #5c6474;
-  --color-text-tertiary: #9aa1b1;
-  --color-success: #10b981;
-  --color-error: #ef4444;
-  --color-asfalto: #ff7a1a;
-  --color-mediamaraton: #8b5cf6;
-  --color-maraton: #ef4444;
-  --color-trail: #10b981;
-  --color-marcha: #f59e0b;
-  --color-orientacion: #3b82f6;
+  --color-background: #f4f2ec;
+  --color-foreground: #12141a;
+  --color-primary: #1b4dff;
+  --color-primary-dark: #1438c4;
+  --color-primary-light: #5b7dff;
+  --color-primary-50: #e8eeff;
+  --color-primary-100: #d3deff;
+  --color-surface: #fbf9f4;
+  --color-surface-hover: #f6f2e9;
+  --color-surface-secondary: #ece8dc;
+  --color-border: #d4cebd;
+  --color-border-light: #e6e1d4;
+  --color-text-primary: #12141a;
+  --color-text-secondary: #4c4c46;
+  --color-text-tertiary: #6f6f66;
+  --color-success: #0f7a55;
+  --color-error: #c62f1f;
+
+  /* Códigos de disciplina: son leyenda funcional, no decoración. */
+  --color-asfalto: #1b4dff;
+  --color-mediamaraton: #6d3bd1;
+  --color-maraton: #c62f1f;
+  --color-trail: #0f7a55;
+  --color-marcha: #a86a00;
+  --color-orientacion: #0b6f9e;
+  --color-ciclismo: #0f7a55;
+  --color-triatlon: #6d3bd1;
+  --color-natacion: #0b6f9e;
+  --color-hibido: #a86a00;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
-  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
-  --shadow-lg: 0 12px 28px -8px rgb(15 23 42 / 0.14), 0 4px 8px -4px rgb(15 23 42 / 0.06);
-  --shadow-xl: 0 24px 48px -12px rgb(15 23 42 / 0.2), 0 8px 12px -6px rgb(15 23 42 / 0.08);
-  --shadow-glow: 0 0 0 1px rgba(255,77,0,0.12), 0 10px 30px -8px rgba(255,77,0,0.4);
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
+
+  --shadow-sm: 0 1px 0 0 rgb(18 20 26 / 0.06);
+  --shadow-md: 0 3px 10px -6px rgb(18 20 26 / 0.22);
+  --shadow-lg: 0 8px 20px -10px rgb(18 20 26 / 0.28);
+  --shadow-xl: 0 16px 32px -16px rgb(18 20 26 / 0.3);
+  --shadow-glow: 0 4px 12px -6px rgb(27 77 255 / 0.55);
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -44,23 +57,27 @@ body {
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "ss01", "cv01";
+  font-feature-settings: "ss01", "cv01", "tnum";
+  font-variant-numeric: tabular-nums;
 }
 
 .dark body,
 body.dark {
-  --color-background: #09090b;
-  --color-foreground: #fafafa;
-  --color-surface: #131316;
-  --color-surface-hover: #1b1b1f;
-  --color-surface-secondary: #1b1b1f;
-  --color-border: #26262b;
-  --color-border-light: #1f1f23;
-  --color-text-primary: #fafafa;
-  --color-text-secondary: #a1a1aa;
-  --color-text-tertiary: #71717a;
+  --color-background: #12141a;
+  --color-foreground: #f4f2ec;
+  --color-surface: #1a1c22;
+  --color-surface-hover: #22242b;
+  --color-surface-secondary: #262830;
+  --color-border: #3a3c44;
+  --color-border-light: #2c2e35;
+  --color-text-primary: #f4f2ec;
+  --color-text-secondary: #bdbdb4;
+  --color-text-tertiary: #96968d;
+  --color-primary-50: #16224a;
+  --color-primary-100: #1e2d60;
 }
 
+/* Animaciones compartidas */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -137,20 +154,14 @@ html {
   background: #52525b;
 }
 
-/* ============================================
-   Premium sport design system
-   ============================================ */
-
-/* Brand gradient */
+/* El azul es un campo, no un degradado. Estas clases siguen existiendo
+   porque las consumen componentes de otras superficies. */
 .bg-brand-gradient {
-  background-image: linear-gradient(135deg, #ff4d00 0%, #ff7a47 55%, #ffb08c 100%);
+  background: #1b4dff;
 }
 
 .text-brand-gradient {
-  background-image: linear-gradient(120deg, #ff4d00, #ff7a47);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #1b4dff;
 }
 
 .bg-surface-elevated {
@@ -158,70 +169,69 @@ html {
   border: 1px solid var(--color-border);
 }
 
-/* Soft radial hero background */
+/* Rejilla fina de papel de programa, sin halos radiales */
 .bg-hero {
-  background:
-    radial-gradient(1200px 500px at 50% -10%, rgba(255, 77, 0, 0.1), transparent 60%),
-    radial-gradient(900px 400px at 100% 0%, rgba(255, 122, 71, 0.08), transparent 55%),
-    var(--color-background);
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(to right, rgb(18 20 26 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(18 20 26 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .dark .bg-hero {
-  background:
-    radial-gradient(1200px 500px at 50% -10%, rgba(255, 77, 0, 0.16), transparent 60%),
-    radial-gradient(900px 400px at 100% 0%, rgba(255, 122, 71, 0.1), transparent 55%),
-    var(--color-background);
+  background-image:
+    linear-gradient(to right, rgb(244 242 236 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(244 242 236 / 0.05) 1px, transparent 1px);
 }
 
-/* Premium card */
+/* Hoja de programa: regla en vez de sombra de producto */
 .card-premium {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  border-radius: var(--radius-sm);
+  transition: border-color .15s ease, background .15s ease;
 }
 
 .card-premium:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: #ffb08c;
+  border-color: var(--color-primary);
 }
 
 .card-premium-hover {
-  transform: translateY(-2px);
+  border-left: 3px solid var(--color-primary);
 }
 
-/* Buttons */
+/* Botones: pestaña de billete y contorno de tinta */
 .btn-primary {
-  @apply inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-white transition-all;
-  background-image: linear-gradient(135deg, #ff4d00, #ff7a47);
+  @apply inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white transition-colors;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
+  background: var(--color-primary-dark);
 }
 
 .btn-secondary {
-  @apply inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  @apply inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-colors;
+  background: transparent;
+  border: 1px solid var(--color-text-primary);
+  border-radius: var(--radius-sm);
   color: var(--color-text-primary);
 }
 
 .btn-secondary:hover {
-  border-color: #ffb08c;
-  color: var(--color-primary);
-  transform: translateY(-1px);
+  background: var(--color-text-primary);
+  color: var(--color-background);
 }
 
-/* Chip / pill */
+/* Chips: etiquetas de índice, no píldoras */
 .chip {
-  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors;
-  background: var(--color-surface-secondary);
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide transition-colors;
+  background: transparent;
   color: var(--color-text-secondary);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
 .chip:hover {
@@ -230,8 +240,8 @@ html {
 }
 
 .chip-active {
-  background-image: linear-gradient(135deg, #ff4d00, #ff7a47);
-  border-color: transparent;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: #fff;
 }
 
@@ -239,41 +249,40 @@ html {
   color: #fff;
 }
 
-/* Inputs & selects */
+/* Campos: caja cuadrada de formulario impreso */
 .field {
-  @apply w-full px-3.5 py-2.5 rounded-xl text-sm transition-all;
+  @apply w-full px-3 py-2 text-sm transition-colors;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   color: var(--color-text-primary);
 }
 
 .field:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.12);
+  box-shadow: 0 0 0 2px rgb(27 77 255 / 0.18);
 }
 
 ::placeholder {
   color: var(--color-text-tertiary);
 }
 
-/* Section heading */
+/* Encabezados */
 .section-eyebrow {
-  @apply text-xs font-semibold uppercase tracking-widest;
+  @apply text-[11px] font-bold uppercase tracking-[0.2em];
   color: var(--color-primary);
 }
 
 .section-title {
-  @apply text-2xl md:text-3xl font-bold tracking-tight;
+  @apply text-2xl md:text-4xl font-extrabold tracking-tight;
   color: var(--color-text-primary);
 }
 
-/* Thin horizontal rule */
 .hairline {
   border-color: var(--color-border);
 }
 
-/* Hide scrollbar for nav rails */
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -283,25 +292,24 @@ html {
   display: none;
 }
 
-/* ============================================
-   Race type badges & dots
-   ============================================ */
-
+/* Códigos de disciplina */
 .type-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 9999px;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.375rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .type-dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 9999px;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
 }
 
@@ -311,6 +319,10 @@ html {
 .type-TRAIL { background: color-mix(in srgb, var(--color-trail) 12%, transparent); color: var(--color-trail); }
 .type-MARCHA { background: color-mix(in srgb, var(--color-marcha) 12%, transparent); color: var(--color-marcha); }
 .type-ORIENTACION { background: color-mix(in srgb, var(--color-orientacion) 12%, transparent); color: var(--color-orientacion); }
+.type-CICLISMO { background: color-mix(in srgb, var(--color-ciclismo) 12%, transparent); color: var(--color-ciclismo); }
+.type-TRIATLON { background: color-mix(in srgb, var(--color-triatlon) 12%, transparent); color: var(--color-triatlon); }
+.type-NATACION { background: color-mix(in srgb, var(--color-natacion) 12%, transparent); color: var(--color-natacion); }
+.type-HIBRIDO { background: color-mix(in srgb, var(--color-hibido) 12%, transparent); color: var(--color-hibido); }
 
 .dot-ASFALTO { background: var(--color-asfalto); }
 .dot-MEDIA_MARATON { background: var(--color-mediamaraton); }
@@ -318,11 +330,15 @@ html {
 .dot-TRAIL { background: var(--color-trail); }
 .dot-MARCHA { background: var(--color-marcha); }
 .dot-ORIENTACION { background: var(--color-orientacion); }
+.dot-CICLISMO { background: var(--color-ciclismo); }
+.dot-TRIATLON { background: var(--color-triatlon); }
+.dot-NATACION { background: var(--color-natacion); }
+.dot-HIBRIDO { background: var(--color-hibido); }
 
 a:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 input:focus-visible,
@@ -334,16 +350,111 @@ select:focus-visible {
 }
 
 .stats-card {
-  background: var(--color-surface);
+  background: transparent;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-sm);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  transition: background .15s ease, border-color .15s ease;
 }
 
 .stats-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  border-color: #ffb08c;
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+/* ============================================
+   Piezas de la guía impresa
+   ============================================ */
+
+.program-sheet {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.program-kicker {
+  @apply text-[11px] font-bold uppercase tracking-[0.2em];
+  color: var(--color-text-secondary);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.program-field {
+  background: #1b4dff;
+  color: #fff;
+  border-radius: var(--radius-sm);
+}
+
+.program-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.program-row {
+  border-bottom: 1px solid var(--color-border);
+  transition: background .12s ease;
+}
+
+.program-row:last-child {
+  border-bottom: 0;
+}
+
+.program-row:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Talón de acompañantes: perforación y borde de troquel */
+.animar-stub {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px dashed var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+}
+
+.animar-stub::before,
+.animar-stub::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+}
+
+.animar-stub::before { top: -7px; }
+.animar-stub::after { bottom: -7px; }
+
+.ticket-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #12141a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  transition: background .15s ease;
+}
+
+.ticket-tab:hover {
+  background: #000;
 }
