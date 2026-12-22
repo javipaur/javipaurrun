@@ -1,248 +1,101 @@
 ---
-name: RunHub — Guía del corredor
-description: Directorio de carreras populares en España presentado como una guía impresa de bolsillo.
+name: RunHub — Asfalto y naranja
+description: Directorio de carreras populares en España con bandas de asfalto, tipografía condensada y tarjetas de fecha sobre papel claro.
 colors:
-  primary: "#1b4dff"
-  primary-deep: "#1438c4"
-  primary-light: "#5b7dff"
-  primary-wash: "#e8eeff"
-  primary-wash-strong: "#d3deff"
-  paper: "#f4f2ec"
-  ink: "#12141a"
-  surface: "#fbf9f4"
-  surface-hover: "#f6f2e9"
-  surface-secondary: "#ece8dc"
-  border: "#d4cebd"
-  border-light: "#e6e1d4"
-  text-secondary: "#4c4c46"
-  text-tertiary: "#6f6f66"
-  success: "#0f7a55"
-  error: "#c62f1f"
-  code-media: "#6d3bd1"
-  code-marcha: "#a86a00"
-  code-orientacion: "#0b6f9e"
+  action: "#ff5a1f"
+  action-light: "#ff8a3d"
+  primary-deep: "#c2410c"
+  warm: "#fff1ea"
+  warm-line: "#ffd3bf"
+  asphalt: "#0e0f12"
+  asphalt-line: "#2e3139"
+  chalk: "#f4f2ee"
+  background: "#f4f2ee"
+  surface: "#ffffff"
+  surface-muted: "#f6f5f2"
+  border: "#e4e1da"
+  text-primary: "#0e0f12"
+  text-secondary: "#3a3e47"
+  text-tertiary: "#5a5e66"
+  success: "#166534"
+  error: "#b91c1c"
 typography:
   display:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "clamp(1.875rem, 5vw, 3.75rem)"
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
     fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.04em"
-  headline:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "clamp(1.5rem, 3vw, 2.25rem)"
-    fontWeight: 800
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    textTransform: "uppercase"
+    lineHeight: 0.92
   title:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "Inter, Arial, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 700
   body:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Inter, Arial, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 400
-  label:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 700
-    letterSpacing: "0.18em"
 rounded:
-  sm: "2px"
-  md: "4px"
-  lg: "6px"
-  xl: "8px"
-spacing:
-  xs: "8px"
-  sm: "12px"
-  md: "16px"
-  lg: "20px"
-  xl: "24px"
-  "2xl": "32px"
-  "3xl": "48px"
-components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "#ffffff"
-    rounded: "{rounded.sm}"
-    padding: "10px 20px"
-  button-primary-hover:
-    backgroundColor: "{colors.primary-deep}"
-    textColor: "#ffffff"
-    rounded: "{rounded.sm}"
-    padding: "10px 20px"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "10px 20px"
-  chip:
-    backgroundColor: "transparent"
-    textColor: "{colors.text-secondary}"
-    rounded: "{rounded.sm}"
-    padding: "4px 10px"
-  chip-active:
-    backgroundColor: "{colors.primary}"
-    textColor: "#ffffff"
-    rounded: "{rounded.sm}"
-    padding: "4px 10px"
-  program-sheet:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "20px"
+  sm: "10px"
+  md: "14px"
+  lg: "22px"
+  pill: "9999px"
 ---
 
-# Design System: RunHub — Guía del corredor
+# Design System: RunHub — Asfalto y naranja
 
 ## Overview
 
-**Creative North Star: "La guía del corredor"**
+RunHub es un directorio rápido de carreras populares en España. La interfaz toma la energía de una salida de carrera: bandas de asfalto con resplandor cálido, titulares condensados en mayúsculas y tarjetas blancas sobre papel claro con un badge de fecha en negro. La prioridad es **encontrar carrera rápido**: fecha, nombre, lugar y estado de inscripción legibles de un vistazo.
 
-RunHub se parece a un programa de carreras impreso que se reparte en la salida: papel, tinta y un único campo azul que ocupa una región entera. La información se alinea en filas tabulares con reglas finas, no en tarjetas de catálogo intercambiables. La fecha es una cifra grande; la disciplina es un código de tres letras con leyenda; el lugar y la distancia son datos aceptados tal cual llegan.
-
-La guía sirve a dos lectores a la vez. Quien corre busca fecha, distancia e inscripción de un vistazo. Quien acompaña encuentra su talón perforado —puntos para ver pasar, horarios estimados y mapa— sin salir de la misma vista. Allí donde el dato no existe, la interfaz lo dice: «por confirmar», «Precio por confirmar». Rellenar huecos con valores inventados rompería la confianza que este sistema construye.
-
-El rechazo visual es explícito: no hay héroe de fotografía con tarjetas gemelas, no hay degradado naranja como identidad, no hay píldoras blandas para cifras ni sombras de producto. El azul es un campo, no un adorno.
+Los datos ausentes se declaran («por confirmar», «Precio por confirmar»), nunca se inventan. Las propuestas pendientes de moderación nunca aparecen en superficies públicas.
 
 **Key Characteristics:**
-- Papel de programa, tinta y un solo azul saturado como materiales exclusivos.
-- Filas de libro de carreras con cifras tabulares y reglas de 1px.
-- Código de disciplina con leyenda: el color siempre significa algo.
-- Talón perforado para acompañantes como pieza recurrent e identificable.
-- Datos ausentes declarados, nunca estimados.
+- Cabecera y pie de asfalto (`#0e0f12`) con una sola barra de navegación.
+- Titulares `Barlow Condensed` 800 en mayúsculas; textos e interfaz en `Inter`.
+- Badge de fecha `56×56`: día grande + mes condensado.
+- Naranja de acción (`#ff5a1f`) sobre asfalto y sobre papel, con tinta negra para máximo contraste.
+- Talón perforado para acompañantes como pieza reconocible de la guía Animar.
 
 ## Colors
 
-Tres materiales —papel, tinta y un azul de campo— más una leyenda funcional de disciplinas.
-
-### Primary
-
-- **Campo azul de carrera** (#1B4DFF): el azul inunda la ficha de la próxima carrera, los códigos de asfalto, los botones principales y el borde de foco. Es un bloque, nunca un detalle.
-- **Azul de pulso** (#1438C4): estado de hover del botón principal; el único descenso de tono del azul.
-- **Azul claro** (#5B7DFF) y **lavados** (#E8EEFF, #D3DEFF): matices del mismo campo para fondos tenues y estados suaves, sin introducir un segundo acento.
-
-### Secondary
-
-Los colores de disciplina son códigos, no decoración. Siempre acompañan a un código de tres letras y a su etiqueta: media maratón violeta (#6D3BD1), maratón rojo (#C62F1F), trail verde (#0F7A55), marcha ámbar (#A86A00), orientación azul petrol (#0B6F9E). Ciclismo, triatlón y natación reutilizan esos mismos valores; la leyenda, no el tono, distingue la disciplina.
-
-El verde y el rojo también señalan, respectivamente, inscripciones abiertas y cancelación; el significado lo da siempre la palabra que los acompaña.
-
-### Neutral
-
-- **Papel de programa** (#F4F2EC): fondo global; la rejilla fina de 48px se dibuja con tinta al 4,5%.
-- **Tinta** (#12141A): texto principal, pestaña de billete y contorno de botones secundarios.
-- **Hoja** (#FBF9F4), **hoja al hover** (#F6F2E9) y **hoja secundaria** (#ECE8DC): superficies de programación; se diferencian por tono, no por sombra.
-- **Regla** (#D4CEBD) y **regla clara** (#E6E1D4): separadores de filas y de campos.
-- **Texto secundario** (#4C4C46) y **texto terciario** (#6F6F66): etiquetas y datos de baja jerarquía, nunca el dato principal.
-
-### Named Rules
-
-**The Single Field Rule.** El azul saturado ocupa regiones enteras; jamás se reparte en píldoras, chips de adorno ni degradados.
-
-**The Legend Rule.** Ningún color de disciplina aparece sin su código de tres letras y su etiqueta legible.
+- **Asfalto** (`#0E0F12`): cabecera, pie, hero, ficha de carrera y badge de fecha; línea interna `#2E3139`.
+- **Chalk** (`#F4F2EE`): texto sobre asfalto y fondo global.
+- **Naranja de acción** (`#FF5A1F`), con matiz `#FF8A3D` y profundidad `#C2410C`: botón principal, pestaña de inscripción y foco. Sobre asfalto lleva tinta `#0E0F12`.
+- **Banda cálida** (`#FFF1EA`, borde `#FFD3BF`): newsletter y talón de acompañantes.
+- **Hoja** (`#FFFFFF`), **hoja secundaria** (`#F6F5F2`), **regla** (`#E4E1DA`): tarjetas y filas del directorio.
+- **Verde** (`#166534`) y **rojo** (`#B91C1C`): estado de inscripción y cancelación, siempre acompañados de palabra.
 
 ## Typography
 
-**Display Font:** Geist (con respaldo Arial, sans-serif)
-**Body Font:** Geist (con respaldo Arial, sans-serif)
-**Label/Mono Font:** Geist en versalitas; `font-mono` queda reservado a usos técnicos heredados.
+**Display:** `Barlow Condensed` 800, mayúsculas, interlineado 0.92. H1 de portada y cabeceras de calendario: 72px en escritorio, 46px en móvil; títulos de sección 34–44px; ficha de carrera 58px.
 
-**Character:** Una sans neutra y apretada en las cifras. La personalidad no está en la forma de las letras sino en el ritmo: mayúsculas espaciadas para el índice, números grandes con seguimiento negativo para la fecha, y tabular-nums para que las columnas cuadren.
-
-### Hierarchy
-
-- **Display** (800, `clamp(1.875rem, 5vw, 3.75rem)`, interlineado 0.95, tracking -0.04em): el nombre de la próxima carrera dentro del campo azul.
-- **Headline** (800, `clamp(1.5rem, 3vw, 2.25rem)`, tracking -0.02em): títulos de sección de la guía.
-- **Title** (700, 1.125rem, tabular): valores de fecha, distancia y lugar en la ficha de portada.
-- **Body** (400, 0.875rem; 0.75rem para notas): descripción de carrera y textos de acompañamiento.
-- **Label** (700, 0.6875rem, tracking 0.18em, mayúsculas): kicker, encabezados de columna y etiquetas `dt`.
-
-### Named Rules
-
-**The Tabular Rule.** Toda cifra —día, distancia, contadores— usa `tabular-nums` y tracking -0.02em. Nunca se disfraza con una píldora ni con un redondeo grande.
+**Body / UI:** `Inter`. Título de carrera 15px/700; metadatos 13px/600 `#5A5E66`; lugar 13px/400. Cifras con `tabular-nums`.
 
 ## Layout
 
-El ancho de trabajo es `max-w-7xl` (1280px) con padding 16px en móvil y 24px desde `sm`. La portada se organiza como una hoja impresa: una regla superior con la marca y los contadores, un rail de fechas de 13rem (208px) a la izquierda y el campo azul a la derecha en `lg`; debajo, una faja de búsqueda más el talón de 19rem (304px). En móvil el campo azul pasa al frente y el rail se convierte en una tira horizontal con scroll sin barra.
+Ancho de trabajo `max-w-[1288px]` con 16px de padding en móvil y 24px desde `sm`.
 
-El listado es una rejilla de columnas fijas: fecha 3.25rem, tipo 2.25rem, carrera flexible, lugar 8rem, distancia 7.5rem y acción 1.5rem; en móvil se reduce a fecha, código, nombre y acción, con lugar y distancia plegados bajo el nombre. El ritmo vertical se apoya en 12px entre filas y 24px entre bloques; los márgenes de hombro son parte de la composición, no relleno.
-
-## Elevation & Depth
-
-El sistema es plano por defecto: las superficies se diferencian por tono de papel y por reglas de 1px. No hay sombras de producto. El único halo activo en las piezas nuevas es el del botón principal, una sombra azul tenue que refuerza la pestaña sin elevarla.
-
-### Shadow Vocabulary
-
-- **Halo de billete** (`box-shadow: 0 4px 12px -6px rgb(27 77 255 / 0.55)`): solo en el botón principal.
-- **Regla fina** (`border: 1px solid #d4cebd`): profundidad estructural de hojas, filas y talones.
-
-### Named Rules
-
-**The Hairline Rule.** Una regla de 1px define el límite antes que una sombra. Si una superficie necesita destacar, cambia de tono de papel o cambia el borde a azul.
-
-## Shapes
-
-El radio es casi siempre `2px` (`--radius-sm`): hojas, botones, chips, campos y códigos comparten la misma esquina casi cuadrada. La pestaña de billete es un rectángulo de tinta con ese radio, no una píldora. El talón de acompañantes se reconoce por su borde izquierdo discontinuo azul y dos perforaciones circulares de 12px que simulan el troquel del programa. No hay esquinas muy redondeadas ni tarjetas flotantes.
+- **Portada:** hero de asfalto con resplandor naranja, H1 «ENCUENTRA TU PRÓXIMA CARRERA», buscador grande, pills de acceso rápido y clúster original de dorsal/medallas; a continuación próximas carreras, «¿Qué te apetece correr?», provincias, cercanía, cifras reales de cobertura, blog y newsletter.
+- **Calendario:** banda oscura con título y contador, filtros en columna lateral izquierda y listado agrupado por mes.
+- **Ficha:** banda oscura con badge de fecha, título, datos clave y CTA; bloques blancos `rounded-[22px]` para descripción, guía Animar e islas interactivas.
 
 ## Components
 
-### Buttons
-
-- **Shape:** casi cuadrado (2px de radio), sin píldoras.
-- **Primary:** campo azul (#1B4DFF) con texto blanco, bold 14px, padding 10px 20px y halo tenue; la acción principal se trata como pestaña de billete cuando va sobre el campo azul (bloque de tinta con mayúsculas espaciadas).
-- **Hover / Focus:** el botón principal baja a #1438C4; el foco siempre es un contorno azul de 2px con 2px de separación.
-- **Secondary:** contorno de tinta de 1px sobre fondo transparente; al hover invierte, tinta de fondo y papel de texto.
-
-### Chips
-
-- **Style:** texto de 11px bold en mayúsculas, fondo transparente, borde de regla y radio 2px. Son etiquetas de índice, no píldoras.
-- **State:** activo = fondo azul y texto blanco; hover = borde y texto azules. Los estados de carrera Cancelada/Abiertas usan rojo/verde con la palabra escrita.
-
-### Program sheet / ledger row
-
-- **Corner Style:** 2px; borde de regla de 1px.
-- **Background:** hoja (#FBF9F4) sobre papel (#F4F2EC); al hover, hoja al hover (#F6F2E9).
-- **Border:** filas separadas por reglas de 1px; la última fila no lleva regla.
-- **Internal Padding:** 12px vertical, 16px horizontal en el listado; 20px en la hoja de ficha.
-- **Behavior:** cada fila es un único enlace a la ficha, con el nombre en negrita y una flecha que pasa a azul al hover.
-
-### Fields
-
-- **Style:** caja casi cuadrada (2px), fondo de hoja, borde de regla, texto de 14px, padding 8px 12px.
-- **Focus:** borde azul y anillo de 2px con 18% de opacidad de azul; sin sombra de producto.
-- **Search de portada:** excepción deliberada — campo transparente sobre papel, subrayado inferior de tinta de 2px y botón principal adosado.
-
-### Discipline code
-
-Cuadrado de 2rem × 2rem, radio 2px, fondo del color de disciplina y código de tres letras en blanco, 10px bold con tracking 0.04em. Siempre lleva un `title` con el nombre completo y una etiqueta visible en la fila o en la leyenda.
-
-### Animar stub (signature)
-
-Talón de acompañantes: fondo de hoja, borde de regla, borde izquierdo discontinuo azul de 3px y dos perforaciones circulares de 12px recortadas en los extremos. Contiene un kicker azul, una pregunta en negrita y un enlace a la guía Animar. Envuelve el componente `SpectatorGuide` existente sin alterar su comportamiento.
-
-### Ticket tab (signature)
-
-Bloque de tinta con texto blanco en mayúsculas, 13px bold, tracking 0.06em, padding 12px 20px y radio 2px. Es la acción principal dentro del campo azul; al hover pasa a negro.
-
-## Procedencia de las capturas
-
-Las seis capturas de `.impeccable/review/` se generaron desde el servidor local con datos reales de la API pública, animaciones desactivadas y `prefers-reduced-motion: reduce`. Viewports, dimensiones y la corrección del desbordamiento móvil se documentan en `.impeccable/review/MANIFEST.md`.
+- **Date badge:** `56×56`, radio 10px, fondo asfalto, día en Barlow Condensed 26/800, mes en 12/800 con tracking 0.08.
+- **RaceCard:** hoja blanca `rounded-[14px]` con borde `#E4E1DA`, `p-3`, badge de fecha, título, disciplina/distancia, lugar, píldora de inscripción y acciones.
+- **RaceLedger:** filas `border-b border-line px-1 py-4`, con agrupación opcional por mes.
+- **Ticket tab:** botón naranja en Barlow Condensed 800 mayúsculas para la acción principal sobre asfalto.
+- **Animar stub:** fondo cálido, borde izquierdo discontinuo naranja y dos perforaciones circulares; envuelve `SpectatorGuide` sin alterar su comportamiento.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** alinear fecha, disciplina, nombre, lugar y distancia en columnas con reglas de 1px.
-- **Do** usar el azul (#1B4DFF) como campo o como código, con su leyenda.
-- **Do** escribir «por confirmar» cuando distancia, hora, lugar o precio no existan.
-- **Do** mantener las cifras en tabular-nums y el día en 2 dígitos.
-- **Do** conservar el talón perforado como entrada del acompañante a la misma carrera.
+- Usar el badge de fecha y la jerarquía Barlow/Inter en todas las superficies de carrera.
+- Mantener la cabecera oscura única con todas las rutas accesibles desde menú y pills.
+- Declarar «por confirmar» cuando falte un dato.
+- Comprobar `scrollWidth === innerWidth` a 390px: no reproducir desbordamiento horizontal.
 
 ### Don't:
-
-- **Don't** construir la portada con foto de héroe y tarjetas gemelas.
-- **Don't** aplicar degradados de texto ni el degradado naranja heredado como identidad.
-- **Don't** convertir datos en píldoras blandas ni elevar tarjetas con sombras.
-- **Don't** usar el color de disciplina sin código y etiqueta.
-- **Don't** inventar distancia, hora, coordenadas ni precio para rellenar una fila.
+- No introducir el azul de la guía anterior ni degradados de texto.
+- No copiar assets, textos ni logotipos de runero.es.
+- No exponer propuestas con `pendingReview: true` en páginas públicas.
+- No inventar testimonios, casos de estudio ni métricas.

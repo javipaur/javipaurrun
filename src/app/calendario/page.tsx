@@ -111,47 +111,55 @@ export default async function CalendarPage({ searchParams }: PageProps) {
   const queryString = baseParams.toString();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-8">
-      <div className="mb-8 border-b-2 border-text-primary pb-5">
-        <p className="section-eyebrow mb-1.5">Directorio nacional · índice</p>
-        <h1 className="section-title mb-2">Calendario de carreras</h1>
-        <p className="text-text-secondary text-sm tabular">
-          {totalFiltered} carrera{totalFiltered !== 1 ? "s" : ""} encontrada{totalFiltered !== 1 ? "s" : ""}
-          {params.buscar && (
-            <> para &ldquo;<span className="font-medium text-text-primary">{params.buscar}</span>&rdquo;</>
-          )}
-        </p>
-      </div>
+    <div>
+      <section className="bg-hero text-chalk border-b border-carbon-line">
+        <div className="mx-auto max-w-[1288px] px-4 py-10 sm:px-6 sm:py-14">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary-light">
+            RunHub · Directorio nacional
+          </p>
+          <h1 className="display-title mt-3 text-[46px] sm:text-[62px] lg:text-[72px] text-chalk">
+            Calendario de carreras
+          </h1>
+          <p className="mt-3 text-[15px] font-medium text-chalk/75 tabular">
+            {totalFiltered} carrera{totalFiltered !== 1 ? "s" : ""} próxima{totalFiltered !== 1 ? "s" : ""}
+            {params.buscar && (
+              <> para &ldquo;<span className="font-bold text-chalk">{params.buscar}</span>&rdquo;</>
+            )}
+          </p>
+        </div>
+      </section>
 
-      {/* Suspense obligatorio: ActiveFilterChips lee useSearchParams(). */}
-      <Suspense fallback={null}>
-        <ActiveFilterChips total={totalFiltered} />
-      </Suspense>
+      <div className="mx-auto max-w-[1288px] px-4 py-6 sm:px-6 md:py-8">
+        {/* Suspense obligatorio: ActiveFilterChips lee useSearchParams(). */}
+        <Suspense fallback={null}>
+          <ActiveFilterChips total={totalFiltered} />
+        </Suspense>
 
-      <AutoLocationFilter />
+        <AutoLocationFilter />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
-        <RaceFilters />
-        <div>
-          {totalFiltered > 0 ? (
-            <LoadMoreRaces
-              races={paged}
-              total={totalFiltered}
-              page={currentPage}
-              query={queryString}
-            />
-          ) : (
-            <div className="program-sheet text-center py-16 px-6 animate-fade-in">
-              <SearchX size={28} className="text-primary mx-auto mb-4" aria-hidden="true" />
-              <p className="font-extrabold text-text-primary mb-1.5 text-lg">No hay carreras con esos filtros</p>
-              <p className="text-text-secondary text-sm mb-6 max-w-sm mx-auto">
-                Prueba con otros criterios de búsqueda o vuelve a ver todas las carreras disponibles.
-              </p>
-              <Link href="/calendario" className="btn-primary inline-flex">
-                Ver todas las carreras
-              </Link>
-            </div>
-          )}
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
+          <RaceFilters />
+          <div className="min-w-0">
+            {totalFiltered > 0 ? (
+              <LoadMoreRaces
+                races={paged}
+                total={totalFiltered}
+                page={currentPage}
+                query={queryString}
+              />
+            ) : (
+              <div className="program-sheet text-center py-16 px-6 animate-fade-in">
+                <SearchX size={28} className="text-primary mx-auto mb-4" aria-hidden="true" />
+                <p className="font-extrabold text-text-primary mb-1.5 text-lg">No hay carreras con esos filtros</p>
+                <p className="text-text-secondary text-sm mb-6 max-w-sm mx-auto">
+                  Prueba con otros criterios de búsqueda o vuelve a ver todas las carreras disponibles.
+                </p>
+                <Link href="/calendario" className="btn-primary inline-flex">
+                  Ver todas las carreras
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

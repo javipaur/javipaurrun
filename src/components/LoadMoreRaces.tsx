@@ -39,7 +39,7 @@ export default function LoadMoreRaces({ races: initialRaces, total, page: initia
 
   return (
     <>
-      <RaceLedger races={races} />
+      <RaceLedger races={races} groupByMonth />
 
       {remaining > 0 && (
         <div className="mt-6 flex justify-center">

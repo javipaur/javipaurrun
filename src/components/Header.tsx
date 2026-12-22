@@ -2,260 +2,179 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
-import { useSession } from "next-auth/react";
-import { Menu, X, Calendar, Home, Newspaper, User, Shield, MapPin, Moon, Sun, Timer, Trophy, Plus } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
-import { useI18n } from "@/lib/i18n/provider";
+import { useState, useEffect } from "react";
+import { Menu, X, Search, MapPin, User, Moon, Sun } from "lucide-react";
+import Logo from "./Logo";
 import SearchAutocomplete from "./SearchAutocomplete";
 import LangSwitcher from "./LangSwitcher";
-import Logo from "./Logo";
+import { useTheme } from "./ThemeProvider";
 
-const categories = [
-  { href: "/calendario", label: "Todas" },
-  { href: "/carreras/tipo/running", label: "Running" },
-  { href: "/carreras/tipo/trail", label: "Trail" },
-  { href: "/carreras/tipo/ciclismo", label: "Ciclismo" },
-  { href: "/carreras/tipo/triatlon", label: "Triatlón" },
-  { href: "/carreras/tipo/natacion", label: "Natación" },
-  { href: "/carreras/tipo/hibridos", label: "Híbridos" },
-  { href: "/carreras/tipo/media-maraton", label: "Media" },
-  { href: "/carreras/tipo/maraton", label: "Maratón" },
-  { href: "/carreras", label: "Provincias" },
-  { href: "/mapa", label: "Mapa" },
-  { href: "/calculadora-ritmo", label: "Calculadora" },
-];
-
-/** Compatibilidad con enlaces antiguos `/calendario?tipo=...`. */
-const TYPE_TO_LANDING: Record<string, string> = {
-  ASFALTO: "running",
-  TRAIL: "trail",
-  MEDIA_MARATON: "media-maraton",
-  MARATON: "maraton",
-  MARCHA: "marcha",
-  ORIENTACION: "orientacion",
-  CICLISMO: "ciclismo",
-  TRIATLON: "triatlon",
-  NATACION: "natacion",
-  HIBRIDO: "hibridos",
-};
-
-const bottomNav = [
-  { href: "/", label: "Inicio", icon: Home },
-  { href: "/calendario", label: "Carreras", icon: Calendar },
-  { href: "/ranking", label: "Ranking", icon: Trophy },
-  { href: "/calculadora-ritmo", label: "Calculadora", icon: Timer },
-  { href: "/blog", label: "Blog", icon: Newspaper },
-  { href: "/auth/login", label: "Cuenta", icon: User },
+const navLinks = [
+  { href: "/calendario", label: "Calendario" },
+  { href: "/carreras", label: "Carreras" },
+  { href: "/ranking", label: "Resultados" },
+  { href: "/comparar", label: "Comparador" },
+  { href: "/blog", label: "Guías" },
 ];
 
 export default function Header() {
-  const { data: session } = useSession();
   const pathname = usePathname();
-  // `useSearchParams()` obliga a envolver el Header en un <Suspense>, y ese
-  // Suspense en el layout raiz hace que Next envie el shell con 200 antes de
-  // que la pagina resuelva: los `notFound()` acababan en "soft 404" (HTML de
-  // error con codigo 200). Leer la query en cliente evita esa restriccion.
-  const [activeType, setActiveType] = useState<string | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
-
-  useEffect(() => {
-    function onScroll() {      const y = window.scrollY;
-      if (y > lastY.current && y > 120) {
-        setHidden(true);
-      } else {
-        setHidden(false);
-      }
-      lastY.current = y;
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const read = () => setActiveType(new URLSearchParams(window.location.search).get("tipo"));
-    read();
-    window.addEventListener("popstate", read);
-    return () => window.removeEventListener("popstate", read);
-  }, [pathname]);
-
   const { theme, toggle } = useTheme();
-  const { lang } = useI18n();
+  const [openMenu, setOpenMenu] = useState<{ kind: "menu" | "search"; path: string } | null>(null);
+  const menuOpen = openMenu?.kind === "menu" && openMenu.path === pathname;
+  const searchOpen = openMenu?.kind === "search" && openMenu.path === pathname;
+
+  useEffect(() => {
+    if (!openMenu) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpenMenu(null);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openMenu]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 bg-white/85 dark:bg-[#09090b]/85 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800/70 supports-[backdrop-filter]:bg-white/75 transition-transform duration-300 ${
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"
-        }`}
-      >
-        {/* Top Row */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-14 sm:h-16">
-            <Link href="/" className="shrink-0">
-              <Logo size={34} />
-            </Link>
+    <header className="sticky top-0 z-50 h-[73px] bg-carbon text-chalk border-b border-carbon-line">
+      <div className="mx-auto flex h-full max-w-[1288px] items-center gap-4 px-4 sm:px-6">
+        <Link href="/" className="shrink-0" aria-label="RunHub, inicio">
+          <Logo size={34} />
+        </Link>
 
-            {/* Search Bar - Desktop */}
-            <div className="hidden lg:flex flex-1 max-w-md mx-6">
-              <SearchAutocomplete />
-            </div>
-
-            {/* Right side */}
-            <div className="hidden sm:flex items-center gap-2">
-              <LangSwitcher />
-              <button
-                onClick={toggle}
-                className="p-2 rounded-lg text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                aria-label="Cambiar modo oscuro/claro"
-              >
-                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
-              {session ? (
-                <Link
-                  href="/admin"
-                  className="flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-primary"
-                >
-                  <Shield size={15} />
-                  Panel
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    href="/auth/login"
-                    className="flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-                  >
-                    <User size={15} />
-                    Atleta
-                  </Link>
-                  <span className="text-gray-300 dark:text-gray-700">|</span>
-                  <Link
-                    href="/auth/register"
-                    className="px-4 py-1.5 rounded-full border border-gray-300 dark:border-gray-700 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:border-orange-400 hover:text-orange-500 dark:hover:text-orange-400 transition-all"
-                  >
-                    Registrarse
-                  </Link>
-                </>
-              )}
-            </div>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="sm:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`px-3 py-2 text-[14px] font-semibold transition-colors rounded-lg ${
+                isActive(link.href)
+                  ? "text-action"
+                  : "text-chalk/85 hover:text-chalk hover:bg-white/5"
+              }`}
             >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex-1" />
+
+        <button
+          type="button"
+          onClick={() => setOpenMenu((v) => (v?.kind === "search" && v.path === pathname ? null : { kind: "search", path: pathname }))}
+          className="hidden md:inline-flex items-center gap-2 rounded-lg border border-carbon-line bg-white/5 px-3 py-2 text-[13px] font-medium text-chalk/70 hover:text-chalk hover:border-chalk/30 transition-colors"
+          aria-label="Buscar carreras"
+          aria-expanded={searchOpen}
+        >
+          <Search size={15} aria-hidden="true" />
+          <span>Buscar carreras</span>
+        </button>
+
+        <Link
+          href="/carreras"
+          className="hidden sm:inline-flex items-center gap-1.5 px-2 py-2 text-[13px] font-semibold text-chalk/85 hover:text-action transition-colors"
+          title="Carreras por provincia"
+        >
+          <MapPin size={15} aria-hidden="true" />
+          <span>Tu zona</span>
+        </Link>
+
+        <div className="hidden sm:flex items-center gap-1 [&_button]:text-chalk/75 [&_button]:hover:text-chalk [&_button]:hover:bg-white/10">
+          <LangSwitcher />
+          <button
+            type="button"
+            onClick={toggle}
+            className="rounded-lg p-2 transition-colors"
+            aria-label="Cambiar modo oscuro/claro"
+          >
+            {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+          </button>
         </div>
 
-        {/* Category Bar */}
-        <div className="border-t border-gray-100/70 dark:border-gray-800/70 bg-white/60 dark:bg-[#09090b]/60 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="flex items-center gap-1.5 overflow-x-auto py-2.5 scrollbar-none">
-              {categories.map((cat) => {
-                const legacyHref = activeType ? `/carreras/tipo/${TYPE_TO_LANDING[activeType] ?? ""}` : null;
-                const isActive = pathname === cat.href || (pathname === "/calendario" && legacyHref === cat.href);
-                return (
-                  <Link
-                    key={cat.href}
-                    href={cat.href}
-                    className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap ${
-                      isActive
-                        ? "chip-active shadow-sm"
-                        : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
-                    }`}
-                  >
-                    {cat.label}
-                  </Link>
-                );
-              })}
-            </div>
+        <Link
+          href="/admin"
+          className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-carbon-line px-3.5 py-2 text-[13px] font-bold text-chalk hover:bg-white/10 transition-colors"
+        >
+          <User size={15} aria-hidden="true" />
+          <span>Entrar</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setOpenMenu((v) => (v?.kind === "menu" && v.path === pathname ? null : { kind: "menu", path: pathname }))}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-chalk hover:bg-white/10 transition-colors lg:hidden"
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {searchOpen && (
+        <div className="border-t border-carbon-line bg-carbon px-4 py-3 sm:px-6">
+          <div className="mx-auto max-w-[1288px]">
+            <SearchAutocomplete />
           </div>
         </div>
+      )}
 
-        {/* Mobile Menu */}
-        {menuOpen && (
-          <div className="sm:hidden border-t border-gray-100 bg-white animate-fade-in">
-            <div className="px-4 py-3 space-y-1">
-              {/* Mobile search */}
-              <div className="mb-3">
-                <SearchAutocomplete />
-              </div>
-
-              <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-                <Home size={18} /> Inicio
-              </Link>
-              <Link href="/calendario" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-                <Calendar size={18} /> Calendario
-              </Link>
-              <Link href="/enviar-carrera" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-                <Plus size={18} /> Añadir carrera
-              </Link>
-              <Link href="/mapa" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-                <MapPin size={18} /> Mapa
-              </Link>
-              <Link href="/blog" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-                <Newspaper size={18} /> Blog
-              </Link>
-              <Link href="/ranking" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-                <Trophy size={18} /> Ranking
-              </Link>
-              <div className="flex items-center gap-1 px-4 py-2">
-                <LangSwitcher />
-                <span className="text-xs text-gray-400 ml-1">
-                  {lang === "es" ? "Idioma" : "Hizkuntza"}
-                </span>
-              </div>
-              <button onClick={toggle} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 w-full">
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />} {theme === "dark" ? "Modo claro" : "Modo oscuro"}
-              </button>
-              <hr className="my-2 border-gray-100" />
-              {session ? (
-                <Link href="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-orange-600 bg-orange-50">
-                  <Shield size={18} /> Panel de control
-                </Link>
-              ) : (
-                <>
-                  <Link href="/auth/login" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50">
-                    <User size={18} /> Acceder
-                  </Link>
-                  <Link href="/auth/register" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-orange-600 bg-orange-50">
-                    Crear cuenta
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        )}
-      </header>
-
-      {/* Bottom Nav - Mobile */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-white/95 dark:bg-[#09090b]/95 backdrop-blur border-t border-gray-200 dark:border-gray-800 pb-[env(safe-area-inset-bottom)]">
-        <div className="flex items-center justify-around px-2 py-1">
-          {bottomNav.map((item) => {
-            const isActive = pathname === item.href;
-            const Icon = item.icon;
-            return (
+      {menuOpen && (
+        <nav
+          className="border-t border-carbon-line bg-carbon px-4 py-4 sm:px-6 lg:hidden max-h-[calc(100vh-73px)] overflow-y-auto"
+          aria-label="Menú móvil"
+        >
+          <div className="mx-auto flex max-w-[1288px] flex-col gap-1">
+            {navLinks.map((link) => (
               <Link
-                key={item.href}
-                href={item.href}
-                className={`relative flex flex-col items-center gap-0.5 px-3 py-2 text-xs font-medium transition-colors ${
-                  isActive ? "text-primary" : "text-text-tertiary hover:text-text-secondary"
+                key={link.href}
+                href={link.href}
+                className={`rounded-lg px-3 py-2.5 text-[15px] font-semibold ${
+                  isActive(link.href) ? "text-action bg-white/5" : "text-chalk hover:bg-white/5"
                 }`}
               >
-                <Icon size={20} />
-                <span>{item.label}</span>
-                {isActive && (
-                  <span className="absolute -top-px left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-brand-gradient" />
-                )}
+                {link.label}
               </Link>
-            );
-          })}
-        </div>
-      </nav>
-    </>
+            ))}
+            <Link
+              href="/carreras"
+              className="rounded-lg px-3 py-2.5 text-[15px] font-semibold text-chalk hover:bg-white/5"
+            >
+              Tu zona · Provincias
+            </Link>
+            <Link
+              href="/enviar-carrera"
+              className="rounded-lg px-3 py-2.5 text-[15px] font-semibold text-chalk hover:bg-white/5"
+            >
+              Enviar una carrera
+            </Link>
+            <Link
+              href="/offline"
+              className="rounded-lg px-3 py-2.5 text-[15px] font-semibold text-chalk hover:bg-white/5"
+            >
+              Modo offline
+            </Link>
+            <div className="flex items-center gap-3 px-3 py-2 [&_button]:text-chalk/80 [&_button]:hover:text-chalk [&_button]:hover:bg-white/10">
+              <LangSwitcher />
+              <button
+                type="button"
+                onClick={toggle}
+                className="inline-flex items-center gap-2 rounded-lg px-2 py-1 text-[14px] font-semibold transition-colors"
+              >
+                {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+                {theme === "dark" ? "Modo claro" : "Modo oscuro"}
+              </button>
+            </div>
+            <Link
+              href="/admin"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 font-display text-[16px] font-extrabold uppercase tracking-[0.03em] text-carbon"
+            >
+              <User size={16} aria-hidden="true" />
+              Entrar
+            </Link>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

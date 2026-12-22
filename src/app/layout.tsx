@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,10 +11,19 @@ import PWARegister from "@/components/PWARegister";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/JsonLd";
 import { envSiteUrl } from "@/lib/site-url";
+import { getLastSync } from "@/lib/data-quality";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const barlow = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow",
+  display: "swap",
 });
 
 export function generateMetadata(): Metadata {
@@ -31,16 +40,16 @@ export function generateMetadata(): Metadata {
     },
     twitter: { card: "summary_large_image" },
     title: {
-      default: "RunHub — Calendario y buscador de carreras en España",
+      default: "RunHub | Carreras populares en España",
       template: "%s | RunHub",
     },
     description:
-      "Calendario y buscador de carreras en toda España: running, trail, ciclismo, triatlón, natación, híbridos y más. Filtra por provincia, distancia y disciplina, descubre carreras cerca de ti y usa la guía Animar para espectadores.",
+      "Calendario de carreras populares en España: asfalto, trail, medias maratones, maratones y marchas. Busca por provincia, distancia o fecha y encuentra tu próxima carrera.",
     applicationName: "RunHub",
     generator: "Next.js",
     keywords: [
-      "carreras España",
-      "calendario carreras",
+      "carreras populares",
+      "calendario carreras España",
       "carreras running",
       "trail",
       "ciclismo",
@@ -70,22 +79,24 @@ export function generateMetadata(): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ff4d00",
   width: "device-width",
   initialScale: 1,
+  themeColor: "#0e0f12",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lastSync = await getLastSync();
+
   return (
-    <html lang="es" className={`${geistSans.variable}`}>
-      <body className="min-h-dvh flex flex-col bg-[#fafafa] antialiased pt-16 pb-16 md:pb-0">
+    <html lang="es" className={`${inter.variable} ${barlow.variable}`} suppressHydrationWarning>
+      <body className="min-h-dvh flex flex-col font-sans antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-action focus:text-chalk focus:font-semibold focus:text-sm"
         >
           Saltar al contenido
         </a>
@@ -97,7 +108,7 @@ export default function RootLayout({
               <ToastProvider>
                 <Header />
                 <main id="main" className="flex-1">{children}</main>
-                <Footer />
+                <Footer lastSync={lastSync} />
                 <PWARegister />
                 <PWAInstallPrompt />
               </ToastProvider>

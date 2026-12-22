@@ -4,8 +4,9 @@ import { dateParts, placeLabel } from "@/lib/program";
 import type { LedgerRace } from "./RaceLedger";
 
 /**
- * Portada de la guía: un rail de fechas y un campo azul con la próxima carrera.
- * Es la tesis de la superficie en el primer viewport, no una cabecera de foto.
+ * Portada de RunHub: asfalto con resplandor, H1 de carretera, buscador grande
+ * y acceso rápido a las búsquedas más frecuentes. No copia assets ni textos
+ * de terceros; el dorsal decorativo se alimenta de datos reales del catálogo.
  */
 export default function ProgramCover({
   races,
@@ -18,140 +19,127 @@ export default function ProgramCover({
   provinces: number;
   openRaces: number;
 }) {
-  const [main, ...rest] = races;
+  const main = races[0];
+  const mainDate = main ? dateParts(main.date) : null;
+
+  const quickSearches = [
+    { href: "/calendario?tipo=ASFALTO", label: "Asfalto" },
+    { href: "/calendario?distancia=corto", label: "Hasta 5 km" },
+    { href: "/calendario?distancia=medio", label: "5–15 km" },
+    { href: "/calendario?precio=gratis", label: "Gratis" },
+    { href: "/calendario?tipo=TRAIL", label: "Trail" },
+    { href: "/calendario?tipo=MEDIA_MARATON", label: "Media maratón" },
+    { href: "/calendario?tipo=MARATON", label: "Maratón" },
+  ];
 
   return (
-    <section className="border-y border-text-primary" aria-labelledby="programa-titulo">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between gap-4 border-b border-border py-3 program-kicker">
-          <span>RunHub · Guía del corredor</span>
-          <span className="hidden sm:inline tabular">
-            {total} próximas · {provinces} provincias · {openRaces} con inscripción
-          </span>
-        </div>
-
-        {main ? (
-          <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13rem_minmax(0,1fr)]">
-            {/* Rail de fechas: en móvil va detrás del campo, como tira horizontal */}
-            <div className="order-2 lg:order-1 min-w-0 border-t lg:border-t-0 lg:border-r border-border py-5 lg:pr-5">
-              <p className="program-kicker mb-4">En el calendario</p>
-              <div className="flex lg:flex-col gap-5 lg:gap-0 overflow-x-auto scrollbar-none">
-                {[main, ...rest].slice(0, 4).map((race, i) => {
-                  const date = dateParts(race.date);
-                  return (
-                    <Link
-                      key={race.id}
-                      href={`/carrera/${race.slug}`}
-                      className={`flex lg:items-start items-center gap-3 shrink-0 lg:py-3 lg:border-b lg:border-border lg:last:border-b-0 group ${
-                        i === 0 ? "" : "opacity-80 hover:opacity-100"
-                      }`}
-                    >
-                      <span className="text-2xl lg:text-3xl font-extrabold tabular leading-none w-9 shrink-0">
-                        {date.day}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[10px] font-bold tracking-[0.18em] text-text-secondary">
-                          {date.month}
-                        </span>
-                        <span className="block text-xs font-semibold truncate max-w-[9rem] lg:max-w-[7.5rem] group-hover:text-primary transition-colors">
-                          {race.name}
-                        </span>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Campo azul: primero en móvil, a la derecha del rail en escritorio */}
-            <div className="order-1 lg:order-2 min-w-0 program-field p-6 sm:p-9 lg:p-12">
-              <p className="text-white text-[11px] font-bold uppercase tracking-[0.2em]">
-                La próxima en el calendario
-              </p>
-              <h1
-                id="programa-titulo"
-                className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[0.95] tracking-[-0.04em] text-balance max-w-3xl"
-              >
-                {main.name}
-              </h1>
-
-              <dl className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 border-t border-white/30 pt-5 max-w-3xl">
-                <div>
-                  <dt className="text-white/90 text-[10px] font-bold uppercase tracking-[0.18em]">Fecha</dt>
-                  <dd className="mt-1 text-lg sm:text-xl font-bold tabular">{dateParts(main.date).full}</dd>
-                </div>
-                <div>
-                  <dt className="text-white/90 text-[10px] font-bold uppercase tracking-[0.18em]">Distancia</dt>
-                  <dd className="mt-1 text-lg sm:text-xl font-bold tabular">
-                    {main.distance || <span className="text-base font-medium text-white/90">por confirmar</span>}
-                  </dd>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <dt className="text-white/90 text-[10px] font-bold uppercase tracking-[0.18em]">Lugar</dt>
-                  <dd className="mt-1 text-lg sm:text-xl font-bold truncate">
-                    {placeLabel(main.location, main.province)}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href={`/carrera/${main.slug}`} className="ticket-tab">
-                  Abrir la ficha <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                {main.url && (
-                  <a
-                    href={main.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-3 text-sm font-bold text-white border border-white/60 hover:bg-white/10 transition-colors"
-                  >
-                    Inscripción <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="program-field p-8 sm:p-12">
-            <p className="text-white text-[11px] font-bold uppercase tracking-[0.2em]">Guía del corredor</p>
-            <h1 id="programa-titulo" className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">
+    <section className="bg-hero text-chalk border-b border-carbon-line" aria-labelledby="portada-titulo">
+      <div className="mx-auto max-w-[1288px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary-light">
+              RunHub · Carreras populares en España
+            </p>
+            <h1
+              id="portada-titulo"
+              className="display-title mt-4 text-[46px] sm:text-[62px] lg:text-[72px] text-chalk"
+            >
               Encuentra tu próxima carrera
             </h1>
-          </div>
-        )}
-
-        {/* Faja inferior: búsqueda y talón de acompañantes */}
-        <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_19rem] gap-6 md:gap-10 py-6">
-          <form action="/calendario" method="GET" className="flex min-w-0 items-end gap-3 border-b-2 border-text-primary pb-3">
-            <Search size={20} className="shrink-0 text-text-secondary mb-2" aria-hidden="true" />
-            <label htmlFor="portada-buscar" className="sr-only">
-              Buscar carreras
-            </label>
-            <input
-              id="portada-buscar"
-              type="text"
-              name="buscar"
-              placeholder="Nombre, ciudad o provincia"
-              className="flex-1 min-w-0 bg-transparent text-base sm:text-lg font-semibold placeholder:text-text-tertiary focus:outline-none py-1"
-            />
-            <button type="submit" className="btn-primary shrink-0">
-              Buscar <ArrowUpRight size={15} aria-hidden="true" />
-            </button>
-          </form>
-
-          <aside className="animar-stub min-w-0">
-            <p className="program-kicker !text-primary">Talón acompañantes</p>
-            <p className="mt-2 text-base font-extrabold">¿Vas a animar?</p>
-            <p className="mt-1.5 text-xs text-text-secondary leading-relaxed">
-              Puntos para ver pasar al pelotón, horarios estimados y mapa en la ficha de cada carrera.
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-chalk/70">
+              {total.toLocaleString("es-ES")} carreras próximas en {provinces} provincias ·{" "}
+              {openRaces.toLocaleString("es-ES")} con inscripción abierta
             </p>
-            <Link
-              href={main ? `/carrera/${main.slug}#animar` : "/calendario"}
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+
+            <form
+              action="/calendario"
+              method="GET"
+              className="mt-8 grid min-w-0 grid-cols-[20px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 sm:flex sm:items-stretch"
             >
-              Ver guía Animar <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
-          </aside>
+              <Search size={20} className="shrink-0 self-center text-chalk/50 sm:hidden" aria-hidden="true" />
+              <label htmlFor="portada-buscar" className="sr-only">
+                Buscar carreras
+              </label>
+              <div className="relative min-w-0 sm:flex-1">
+                <Search
+                  size={18}
+                  className="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 text-chalk/50 sm:block"
+                  aria-hidden="true"
+                />
+                <input
+                  id="portada-buscar"
+                  type="text"
+                  name="buscar"
+                  placeholder="Carrera, pueblo o provincia"
+                  className="h-14 w-full min-w-0 rounded-2xl border border-carbon-line bg-white/8 px-4 text-[15px] font-medium text-chalk placeholder:text-chalk/45 focus:border-action focus:outline-none sm:pl-11"
+                />
+              </div>
+              <button
+                type="submit"
+                className="col-span-2 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-action px-8 font-display text-[18px] font-extrabold uppercase tracking-[0.04em] text-carbon transition-colors hover:bg-primary-light sm:col-span-1 sm:shrink-0"
+              >
+                Buscar
+              </button>
+            </form>
+
+            <nav aria-label="Búsquedas rápidas" className="mt-4 flex flex-wrap gap-2">
+              {quickSearches.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center rounded-pill border border-carbon-line bg-white/5 px-3.5 py-1.5 text-[13px] font-semibold text-chalk/90 transition-colors hover:border-action hover:text-chalk"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Clúster original: dorsal de la próxima carrera + medallas */}
+          {main && mainDate && (
+            <div className="relative hidden min-w-0 lg:block" aria-hidden="true">
+              <div className="relative z-10 rotate-[3deg] rounded-[22px] border border-white/15 bg-[#191b21] p-6 shadow-xl">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-light">
+                    Próxima salida
+                  </span>
+                  <span className="inline-flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-action text-carbon">
+                    <span className="font-display text-[26px] font-extrabold leading-[0.9]">{mainDate.day}</span>
+                    <span className="font-display text-[11px] font-extrabold uppercase tracking-[0.08em]">
+                      {mainDate.month}
+                    </span>
+                  </span>
+                </div>
+                <p className="mt-6 font-display text-[30px] font-extrabold uppercase leading-[0.95] text-chalk line-clamp-2">
+                  {main.name}
+                </p>
+                <p className="mt-3 text-[13px] font-semibold text-chalk/75">
+                  {placeLabel(main.location, main.province)}
+                </p>
+                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                  <span className="text-[12px] font-semibold text-chalk/60">
+                    {main.distance || "Distancia por confirmar"}
+                  </span>
+                  <Link
+                    href={`/carrera/${main.slug}`}
+                    tabIndex={-1}
+                    className="inline-flex items-center gap-1 text-[12px] font-bold text-action"
+                  >
+                    Ver ficha <ArrowUpRight size={13} />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="absolute -bottom-8 -left-8 z-20 flex h-24 w-24 rotate-[-14deg] items-center justify-center rounded-full border-4 border-[#ff8a3d] bg-gradient-to-br from-[#ffd3bf] to-[#ff5a1f] shadow-lg">
+                <span className="font-display text-[22px] font-extrabold uppercase leading-none text-carbon">
+                  RUN
+                  <br />
+                  HUB
+                </span>
+              </div>
+              <div className="absolute -right-5 -top-6 z-0 h-32 w-32 rounded-full border-[10px] border-primary-light/30" />
+            </div>
+          )}
         </div>
       </div>
     </section>

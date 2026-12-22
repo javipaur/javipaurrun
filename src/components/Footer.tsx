@@ -1,85 +1,94 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import NewsletterForm from "./NewsletterForm";
 import { getLastSync, timeAgo } from "@/lib/data-quality";
+import { ArrowUpRight } from "lucide-react";
 
-export default async function Footer() {
-  const lastSync = await getLastSync();
+export default async function Footer({ lastSync }: { lastSync?: Date | null }) {
+  const sync = lastSync !== undefined ? lastSync : await getLastSync();
 
   return (
-    <footer className="bg-background border-t border-border mt-auto text-text-secondary">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="bg-carbon text-chalk border-t border-carbon-line mt-auto">
+      <div className="mx-auto max-w-[1288px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
           <div>
-            <Link href="/" className="mb-4 inline-block">
-              <Logo size={38} markOnly />
+            <Link href="/" aria-label="RunHub, inicio" className="inline-block">
+              <Logo size={38} />
             </Link>
-            <span className="sr-only">RunHub</span>
-            <p className="text-sm text-text-tertiary leading-relaxed mt-2">
-              Calendario y buscador de carreras en toda España: running, trail, ciclismo, triatlón, natación, híbridos y más, con carreras cerca de ti.
+            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-chalk/65">
+              Calendario y buscador de carreras populares en toda España: asfalto, trail, medias maratones, maratones y más, con carreras cerca de ti.
             </p>
+            <div className="mt-5 max-w-sm rounded-xl border border-carbon-line bg-white/5 p-2.5">
+              <NewsletterForm />
+            </div>
           </div>
+
           <div>
-            <h4 className="font-semibold text-text-primary text-sm mb-4">Disciplinas</h4>
-            <ul className="space-y-2.5">
-              <li><Link href="/carreras/tipo/running" className="text-sm text-text-secondary hover:text-primary transition-colors">Running</Link></li>
-              <li><Link href="/carreras/tipo/trail" className="text-sm text-text-secondary hover:text-primary transition-colors">Trail</Link></li>
-              <li><Link href="/carreras/tipo/ciclismo" className="text-sm text-text-secondary hover:text-primary transition-colors">Ciclismo</Link></li>
-              <li><Link href="/carreras/tipo/triatlon" className="text-sm text-text-secondary hover:text-primary transition-colors">Triatlón</Link></li>
-              <li><Link href="/carreras/tipo/natacion" className="text-sm text-text-secondary hover:text-primary transition-colors">Natación</Link></li>
-              <li><Link href="/carreras/tipo/hibridos" className="text-sm text-text-secondary hover:text-primary transition-colors">Híbridos</Link></li>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-light">Disciplinas</p>
+            <ul className="mt-4 space-y-2.5 text-[13px] font-medium text-chalk/80">
+              <li><Link href="/carreras/tipo/running" className="hover:text-action transition-colors">Running</Link></li>
+              <li><Link href="/carreras/tipo/trail" className="hover:text-action transition-colors">Trail</Link></li>
+              <li><Link href="/carreras/tipo/media-maraton" className="hover:text-action transition-colors">Media maratón</Link></li>
+              <li><Link href="/carreras/tipo/maraton" className="hover:text-action transition-colors">Maratón</Link></li>
+              <li><Link href="/carreras/tipo/ciclismo" className="hover:text-action transition-colors">Ciclismo</Link></li>
+              <li><Link href="/carreras/tipo/triatlon" className="hover:text-action transition-colors">Triatlón</Link></li>
+              <li><Link href="/carreras/tipo/natacion" className="hover:text-action transition-colors">Natación</Link></li>
+              <li><Link href="/carreras/tipo/hibridos" className="hover:text-action transition-colors">Híbridos</Link></li>
             </ul>
           </div>
+
           <div>
-            <h4 className="font-semibold text-text-primary text-sm mb-4">Provincias</h4>
-            <ul className="space-y-2.5">
-              <li><Link href="/carreras/alava" className="text-sm text-text-secondary hover:text-primary transition-colors">Álava/Araba</Link></li>
-              <li><Link href="/carreras/bizkaia" className="text-sm text-text-secondary hover:text-primary transition-colors">Bizkaia</Link></li>
-              <li><Link href="/carreras/gipuzkoa" className="text-sm text-text-secondary hover:text-primary transition-colors">Gipuzkoa</Link></li>
-              <li><Link href="/carreras/cantabria" className="text-sm text-text-secondary hover:text-primary transition-colors">Cantabria</Link></li>
-              <li><Link href="/carreras/burgos" className="text-sm text-text-secondary hover:text-primary transition-colors">Burgos</Link></li>
-              <li><Link href="/carreras/navarra" className="text-sm text-text-secondary hover:text-primary transition-colors">Navarra</Link></li>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-light">Provincias</p>
+            <ul className="mt-4 space-y-2.5 text-[13px] font-medium text-chalk/80">
+              <li><Link href="/carreras/alava" className="hover:text-action transition-colors">Álava/Araba</Link></li>
+              <li><Link href="/carreras/bizkaia" className="hover:text-action transition-colors">Bizkaia</Link></li>
+              <li><Link href="/carreras/gipuzkoa" className="hover:text-action transition-colors">Gipuzkoa</Link></li>
+              <li><Link href="/carreras/cantabria" className="hover:text-action transition-colors">Cantabria</Link></li>
+              <li><Link href="/carreras/burgos" className="hover:text-action transition-colors">Burgos</Link></li>
+              <li><Link href="/carreras/navarra" className="hover:text-action transition-colors">Navarra</Link></li>
+              <li><Link href="/carreras" className="hover:text-action transition-colors">Todas las provincias</Link></li>
             </ul>
           </div>
+
           <div>
-            <h4 className="font-semibold text-text-primary text-sm mb-4">Contenido</h4>
-            <ul className="space-y-2.5">
-              <li><Link href="/blog" className="text-sm text-text-secondary hover:text-primary transition-colors">Blog</Link></li>
-              <li><Link href="/about" className="text-sm text-text-secondary hover:text-primary transition-colors">Sobre mí</Link></li>
-              <li><Link href="/calculadora-ritmo" className="text-sm text-text-secondary hover:text-primary transition-colors">Calculadora de ritmo</Link></li>
-              <li><Link href="/ranking" className="text-sm text-text-secondary hover:text-primary transition-colors">Ranking</Link></li>
-              <li><Link href="/completitud" className="text-sm text-text-secondary hover:text-primary transition-colors">Estado de los datos</Link></li>
-              <li><Link href="/auth/register" className="text-sm text-text-secondary hover:text-primary transition-colors">Crear cuenta</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-text-primary text-sm mb-4">Legal</h4>
-            <ul className="space-y-2.5">
-              <li><Link href="/about" className="text-sm text-text-secondary hover:text-primary transition-colors">Aviso legal</Link></li>
-              <li><Link href="/about" className="text-sm text-text-secondary hover:text-primary transition-colors">Privacidad</Link></li>
-              <li><Link href="/about" className="text-sm text-text-secondary hover:text-primary transition-colors">Cookies</Link></li>
-              <li><Link href="/about" className="text-sm text-text-secondary hover:text-primary transition-colors">Contacto</Link></li>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-light">Explorar</p>
+            <ul className="mt-4 space-y-2.5 text-[13px] font-medium text-chalk/80">
+              <li><Link href="/calendario" className="hover:text-action transition-colors">Calendario</Link></li>
+              <li><Link href="/blog" className="hover:text-action transition-colors">Blog</Link></li>
+              <li><Link href="/about" className="hover:text-action transition-colors">Sobre RunHub</Link></li>
+              <li><Link href="/calculadora-ritmo" className="hover:text-action transition-colors">Calculadora de ritmo</Link></li>
+              <li><Link href="/ranking" className="hover:text-action transition-colors">Ranking</Link></li>
+              <li><Link href="/comparar" className="hover:text-action transition-colors">Comparador</Link></li>
+              <li><Link href="/completitud" className="hover:text-action transition-colors">Completitud de datos</Link></li>
+              <li><Link href="/enviar-carrera" className="hover:text-action transition-colors">Enviar una carrera</Link></li>
+              <li><Link href="/auth/register" className="hover:text-action transition-colors">Crear cuenta</Link></li>
+              <li><Link href="/admin" className="hover:text-action transition-colors">Panel admin</Link></li>
+              <li>
+                <Link
+                  href="https://github.com/javipaur/javipaurrun"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-action transition-colors"
+                >
+                  Código fuente <ArrowUpRight size={13} aria-hidden="true" />
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
-      </div>
-      <div className="border-t border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-text-tertiary">
-            &copy; {new Date().getFullYear()} RunHub. Todos los derechos reservados.
-          </p>
-          <p className="text-xs text-text-tertiary flex items-center gap-1.5">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-            {lastSync ? (
-              <>
-                Datos sincronizados {timeAgo(lastSync)} ·{" "}
-                <Link href="/completitud" className="hover:text-text-secondary transition-colors">
-                  ver cobertura
-                </Link>
-              </>
-            ) : (
-              "Calendario actualizado a diario"
-            )}
-          </p>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-carbon-line pt-6 text-[12px] text-chalk/50 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} RunHub · Carreras populares en España</span>
+          {sync ? (
+            <span className="tabular">
+              Datos sincronizados {timeAgo(sync)} ·{" "}
+              <Link href="/completitud" className="hover:text-chalk transition-colors">
+                ver cobertura
+              </Link>
+            </span>
+          ) : (
+            <span>Calendario actualizado a diario</span>
+          )}
         </div>
       </div>
     </footer>
