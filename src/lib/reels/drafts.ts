@@ -115,7 +115,7 @@ export async function generateReelDraft(): Promise<{ draft: ReelDraft; created: 
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const existing = await prisma.reelDraft.findFirst({
-    where: { createdAt: { gte: today }, status: { notIn: [ReelDraftStatus.FALLIDO, ReelDraftStatus.DESCARTADO] } },
+    where: { createdAt: { gte: today } },
     orderBy: { createdAt: "desc" },
   });
   if (existing) return { draft: existing, created: false };

@@ -111,14 +111,17 @@ export default function NearbyRaces({
       if (raw) {
         const saved = JSON.parse(raw) as { lat?: number; lng?: number };
         if (typeof saved.lat === "number" && typeof saved.lng === "number") {
-          setCoords({ lat: saved.lat, lng: saved.lng });
-          setStatus("granted");
+          const savedCoords = { lat: saved.lat, lng: saved.lng };
+          queueMicrotask(() => {
+            setCoords(savedCoords);
+            setStatus("granted");
+          });
           return;
         }
       }
     } catch { /* ignore */ }
     // Pide ubicaci?n al entrar (el navegador muestra el aviso de permiso).
-    requestLocation({ silent: true });
+    queueMicrotask(() => requestLocation({ silent: true }));
   }, []);
 
   let sorted: { race: NearbyRace; km: number }[] = [];
