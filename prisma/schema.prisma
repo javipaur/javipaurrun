@@ -340,3 +340,40 @@ model CheckpointPass {
 
   @@unique([runnerId, checkpointId])
 }
+
+enum ReelDraftStatus {
+  IDEADO
+  GUION
+  RENDERIZADO
+  APROBADO
+  PUBLICADO
+  FALLIDO
+  DESCARTADO
+}
+
+model ReelDraft {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  kind          String
+  status        ReelDraftStatus @default(IDEADO)
+  title         String
+  hook          String
+  sourceUrl     String?
+  sourceLabel   String?
+  scriptJson    Json
+  storyJson     Json
+  caption       String
+  coverUrl      String?
+  videoUrl      String?
+  durationSec   Int
+  score         Int             @default(0)
+  failureReason String?
+  approvedAt    DateTime?
+  publishedAt   DateTime?
+  igMediaId     String?
+  metricsJson   Json?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([status, createdAt])
+}

@@ -3,6 +3,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL || "",
+  max: 4,
 });
 
 const globalForPrisma = globalThis as unknown as {

@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:push": "prisma db push",
     "import:races": "tsx scripts/import-all.mts",
     "backfill:races": "tsx scripts/backfill-races.mts",
     "smoke:scraping": "tsx scripts/smoke-scraping.mts",
@@ -27,7 +30,11 @@
     "postinstall": "npx prisma generate",
     "icons": "tsx scripts/generate-icons.mts",
     "test:province-slugs": "tsx scripts/test-province-slugs.mts",
-    "test:province-detection": "tsx scripts/test-province-detection.mts"
+    "test:province-detection": "tsx scripts/test-province-detection.mts",
+    "test:reels": "tsx scripts/test-reels.mts",
+    "smoke:reels": "tsx scripts/smoke-reel-render.mts",
+    "smoke:reko": "tsx scripts/smoke-reko.mts",
+    "smoke:kmradar": "tsx scripts/smoke-kmradar.mts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
@@ -40,6 +47,10 @@
     "cheerio": "^1.2.0",
     "date-fns": "^4.4.0",
     "dotenv": "^17.4.2",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "gsap": "^3.14.2",
+    "hyperframes": "^0.9.84",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.27.0",
     "next": "16.2.12",

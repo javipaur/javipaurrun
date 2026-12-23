@@ -582,52 +582,93 @@ export async function scrapeFromSportmaniacs(): Promise<ScrapedRace[]> {
 }
 
 export async function scrapeFromBuscametas(): Promise<ScrapedRace[]> {
+  // Uses Buscametas' own calendar API (same endpoint the public calendar uses).
+  // Returns upcoming events as a JSON payload with an HTML fragment.
   const races: ScrapedRace[] = [];
   const seenUrls = new Set<string>();
+  const endpoint = "https://www.buscametas.com/modulos/calendario/fuentes/get_eventos.php";
+
+  const MONTHS: Record<string, string> = {
+    ENE: "01", FEB: "02", MAR: "03", ABR: "04", MAY: "05", JUN: "06",
+    JUL: "07", AGO: "08", SEP: "09", OCT: "10", NOV: "11", DIC: "12",
+  };
 
   try {
-    const res = await fetchWithTimeout(
-      "https://www.buscametas.com/modulos/calendario/fuentes/get_eventos.php",
-      30000
-    );
-    const data = await res.json() as Record<string, unknown>;
-    const html = (data.html_eventos || "") as string;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    let res: Response;
+    try {
+      res = await fetch(endpoint, {
+        signal: controller.signal,
+        headers: {
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "accept": "application/json, text/plain, */*",
+          "referer": "https://www.buscametas.com/calendario/",
+          "x-requested-with": "XMLHttpRequest",
+        },
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
 
-    const MONTHS: Record<string, string> = {
-      ENE: "01", FEB: "02", MAR: "03", ABR: "04", MAY: "05", JUN: "06",
-      JUL: "07", AGO: "08", SEP: "09", OCT: "10", NOV: "11", DIC: "12",
-    };
+    if (!res.ok) {
+      console.error(`Buscametas API status ${res.status}`);
+      return races;
+    }
+
+    const contentType = res.headers.get("content-type") || "";
+    let html = "";
+    if (contentType.includes("application/json")) {
+      const data = (await res.json()) as Record<string, unknown>;
+      html = String(data.html_eventos || "");
+    } else {
+      // Sometimes the endpoint returns the HTML fragment directly
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text) as Record<string, unknown>;
+        html = String(data.html_eventos || text);
+      } catch {
+        html = text;
+      }
+    }
+
+    if (!html || html.length < 50) return races;
 
     const now = new Date();
     const currentYear = now.getFullYear();
-    const eventRegex = /<a\s+href="(\/evento\/\d+\/)"[^>]*>[\s\S]*?<span>(\d+)<\/span>\s*([A-Z]{3})[\s\S]*?item-calendar-data[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>\s*<\/a>/g;
+    const eventRegex = /<a\s+href="(\/evento\/\d+\/[^"]*)"[^>]*>[\s\S]*?<span>(\d+)<\/span>\s*([A-Z]{3})[\s\S]*?item-calendar-data[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>\s*<\/a>/g;
     let match: RegExpExecArray | null;
 
     while ((match = eventRegex.exec(html)) !== null) {
       const [, href, day, monthAbbr, dataHtml] = match;
-      const month = MONTHS[monthAbbr];
+      const month = MONTHS[monthAbbr.toUpperCase()];
       if (!month) continue;
 
-      const candidateYear = new Date(currentYear, parseInt(month, 10) - 1, parseInt(day, 10));
+      const candidateYearDate = new Date(currentYear, parseInt(month, 10) - 1, parseInt(day, 10));
+      const sixMonthsAgo = new Date(now);
+      sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 2);
       const sixMonthsAhead = new Date(now);
-      sixMonthsAhead.setMonth(sixMonthsAhead.getMonth() + 6);
-      const year = candidateYear > sixMonthsAhead ? currentYear - 1 : currentYear;
+      sixMonthsAhead.setMonth(sixMonthsAhead.getMonth() + 10);
+      let year = currentYear;
+      if (candidateYearDate < sixMonthsAgo) year = currentYear + 1;
+      if (candidateYearDate > sixMonthsAhead) year = currentYear - 1;
       const dateStr = `${year}-${month}-${day.padStart(2, "0")}`;
+
       const text = decodeHtmlEntities(dataHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
 
-      const nameMatch = dataHtml.match(/<h[234][^>]*>(.*?)<\/h[234]>/);
+      const nameMatch = dataHtml.match(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/i);
       const name = decodeHtmlEntities(
         nameMatch
-          ? nameMatch[1].replace(/<[^>]+>/g, "").trim()
-          : text.split("Ver más")[0]?.trim() || ""
+          ? nameMatch[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()
+          : text.split("Ver m?s")[0]?.trim() || ""
       );
       if (!name || name.length < 3) continue;
 
-      const distance = parseDistanceFromText(text);
+      const distance = parseDistanceFromText(`${name} ${text}`);
       const type = detectRaceType(name, distance);
 
       const locationMatch = dataHtml.match(
-        /item-calendar-data__location[\s\S]*?<span>([\s\S]*?)<\/span>(?:\s*\(([^)]*)\))?/
+        /item-calendar-data__location[\s\S]*?<span>([\s\S]*?)<\/span>(?:\s*\(([^)]*)\))?/i
       );
       const city = decodeHtmlEntities(locationMatch?.[1]?.replace(/<[^>]+>/g, "").trim() || "");
       const locProvinceStr = locationMatch?.[2]?.trim();
@@ -636,7 +677,7 @@ export async function scrapeFromBuscametas(): Promise<ScrapedRace[]> {
       const scrapeProvince = locProvinceStr
         ? normalizeProvince(locProvinceStr)
         : inferProvinceFromTexts(city, name, text);
-      const url = `https://www.buscametas.com${href}`;
+      const url = `https://www.buscametas.com${href.startsWith("/") ? href : `/${href}`}`.split("?")[0];
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);
 
@@ -955,6 +996,268 @@ const INE_PROVINCE_MAP: Record<string, string> = {
   "52": "Melilla",
 };
 
+
+export async function scrapeFromReko(): Promise<ScrapedRace[]> {
+  const races: ScrapedRace[] = [];
+  const seenUrls = new Set<string>();
+  const indexUrls = [
+    "https://reko-app.com/sitemap-fichas.xml",
+    "https://reko-app.com/sitemap-index.xml",
+  ];
+
+  const parseJsonLd = (html: string): Record<string, unknown>[] => {
+    const out: Record<string, unknown>[] = [];
+    const re = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(html)) !== null) {
+      const raw = m[1].trim();
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw) as unknown;
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        for (const item of items) {
+          if (!item || typeof item !== "object") continue;
+          const obj = item as Record<string, unknown>;
+          if (Array.isArray(obj["@graph"])) {
+            for (const g of obj["@graph"] as unknown[]) {
+              if (g && typeof g === "object") out.push(g as Record<string, unknown>);
+            }
+          } else {
+            out.push(obj);
+          }
+        }
+      } catch {
+        // ignore malformed JSON-LD block
+      }
+    }
+    return out;
+  };
+
+  const asText = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
+  const firstOfferPrice = (offers: unknown): string | undefined => {
+    const arr = Array.isArray(offers) ? offers : offers && typeof offers === "object" ? [offers] : [];
+    let min: number | undefined;
+    for (const o of arr) {
+      if (!o || typeof o !== "object") continue;
+      const price = Number((o as Record<string, unknown>).price);
+      if (Number.isFinite(price) && price >= 0) min = min === undefined ? price : Math.min(min, price);
+    }
+    if (min === undefined) return undefined;
+    return min === 0 ? "Gratis" : `${min} ?`;
+  };
+  const parseIsoDate = (value: string): { date: string; time?: string } | null => {
+    const m = value.match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+    if (!m) return null;
+    const time = m[2] && m[3] ? `${m[2]}:${m[3]}` : undefined;
+    return { date: m[1], time };
+  };
+
+  const raceUrls = new Set<string>();
+  for (const indexUrl of indexUrls) {
+    try {
+      const res = await fetchWithTimeout(indexUrl, 30000);
+      if (!res.ok) continue;
+      const xml = await res.text();
+      for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const loc = m[1].trim();
+        if (loc.includes("/carreras/")) raceUrls.add(loc);
+      }
+      if (raceUrls.size > 0) break;
+    } catch {
+      // try next index
+    }
+  }
+
+  if (raceUrls.size === 0) {
+    try {
+      const res = await fetchWithTimeout("https://reko-app.com/sitemap-fichas.xml", 30000);
+      if (res.ok) {
+        const xml = await res.text();
+        for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+          const loc = m[1].trim();
+          if (loc.includes("/carreras/")) raceUrls.add(loc);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const maxRaces = Number(process.env.REKO_MAX_RACES || "0");
+  const urlsAll = [...raceUrls];
+  const urls = maxRaces > 0 ? urlsAll.slice(0, maxRaces) : urlsAll;
+  const concurrency = 4;
+  let idx = 0;
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 1);
+
+  async function worker() {
+    while (idx < urls.length) {
+      const url = urls[idx++];
+      if (!url || seenUrls.has(url)) continue;
+      seenUrls.add(url);
+      try {
+        const res = await fetchWithTimeout(url, 15000);
+        if (!res.ok) continue;
+        const html = await res.text();
+        const blocks = parseJsonLd(html);
+        const event = blocks.find((b) => {
+          const t = b["@type"];
+          return t === "SportsEvent" || (Array.isArray(t) && t.includes("SportsEvent")) || t === "Event";
+        });
+        if (!event) continue;
+
+        const name = decodeHtmlEntities(asText(event.name));
+        if (!name || name.length < 3) continue;
+
+        const start = parseIsoDate(asText(event.startDate));
+        if (!start) continue;
+        const startDateObj = new Date(`${start.date}T12:00:00`);
+        if (Number.isNaN(startDateObj.getTime()) || startDateObj < cutoff) continue;
+        const end = parseIsoDate(asText(event.endDate));
+
+        const loc = (event.location && typeof event.location === "object") ? event.location as Record<string, unknown> : undefined;
+        const addr = (loc?.address && typeof loc.address === "object") ? loc.address as Record<string, unknown> : undefined;
+        const geo = (loc?.geo && typeof loc.geo === "object") ? loc.geo as Record<string, unknown> : undefined;
+
+        const placeName = decodeHtmlEntities(asText(loc?.name));
+        const addressLocality = decodeHtmlEntities(asText(addr?.addressLocality));
+        const addressRegion = decodeHtmlEntities(asText(addr?.addressRegion));
+        const street = decodeHtmlEntities(asText(addr?.streetAddress));
+
+        const placeParts = placeName.split(",").map((p) => p.trim()).filter(Boolean);
+        const city = addressLocality || (placeParts.length > 1 ? placeParts[placeParts.length - 1] : "") || "";
+        const province = normalizeProvince(addressRegion) || detectProvince(`${placeName} ${addressRegion} ${street} ${name}`);
+        const location = city || normalizeProvince(addressRegion) || placeName || "Por determinar";
+
+        const description = decodeHtmlEntities(asText(event.description)) || undefined;
+        const distance = parseDistanceFromText(`${name} ${description || ""}`) || undefined;
+        const type = detectRaceType(`${name} ${description || ""}`, distance, asText(event.sport));
+
+        const lat = geo?.latitude != null ? Number(geo.latitude) : undefined;
+        const lng = geo?.longitude != null ? Number(geo.longitude) : undefined;
+
+        const image = isValidImageUrl(asText(event.image)) || (() => {
+          const og = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1];
+          return isValidImageUrl(og ? decodeHtmlEntities(og) : undefined);
+        })();
+
+        const eventUrl = asText(event.url) || url;
+        races.push({
+          name,
+          type,
+          distance,
+          location,
+          province,
+          date: start.date,
+          endDate: end?.date,
+          time: start.time,
+          description,
+          url: eventUrl,
+          image,
+          price: firstOfferPrice(event.offers),
+          latitude: Number.isFinite(lat) ? lat : undefined,
+          longitude: Number.isFinite(lng) ? lng : undefined,
+          city: city || undefined,
+        });
+      } catch {
+        // ignore single race failure
+      }
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(concurrency, urls.length) }, () => worker());
+  await Promise.all(workers);
+  return races;
+}
+
+export async function scrapeFromKMRadar(): Promise<ScrapedRace[]> {
+  const races: ScrapedRace[] = [];
+  const seenUrls = new Set<string>();
+
+  const monthMap: Record<string, string> = {
+    enero: "01", febrero: "02", marzo: "03", abril: "04", mayo: "05", junio: "06",
+    julio: "07", agosto: "08", septiembre: "09", setiembre: "09", octubre: "10",
+    noviembre: "11", diciembre: "12",
+  };
+  const parseEsDate = (text: string): string | null => {
+    const m = text.toLowerCase().match(/(\d{1,2})\s+de\s+([a-z?????]+)\s+de\s+(20\d{2})/i);
+    if (!m) return null;
+    const month = monthMap[m[2].normalize("NFD").replace(/[\u0300-\u036f]/g, "")] || monthMap[m[2]];
+    if (!month) return null;
+    return `${m[3]}-${month}-${m[1].padStart(2, "0")}`;
+  };
+
+  try {
+    const sitemapRes = await fetchWithTimeout("https://kmradar.com/sitemap-0.xml", 30000);
+    if (!sitemapRes.ok) return races;
+    const xml = await sitemapRes.text();
+    const urls = [...xml.matchAll(/<loc>(https:\/\/kmradar\.com\/carrera\/[^<]+)<\/loc>/g)].map((m) => m[1]);
+    const maxRaces = Number(process.env.KMRADAR_MAX_RACES || "0");
+    const list = maxRaces > 0 ? urls.slice(0, maxRaces) : urls;
+
+    const concurrency = 5;
+    let idx = 0;
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - 1);
+
+    async function worker() {
+      while (idx < list.length) {
+        const url = list[idx++];
+        if (!url || seenUrls.has(url)) continue;
+        seenUrls.add(url);
+        try {
+          const res = await fetchWithTimeout(url, 15000);
+          if (!res.ok) continue;
+          const html = await res.text();
+          const h1 = decodeHtmlEntities((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "").replace(/<[^>]+>/g, "").trim());
+          if (!h1 || /p[?a]gina no encontrada/i.test(h1)) continue;
+
+          const dateStr = parseEsDate(html);
+          if (!dateStr) continue;
+          const dt = new Date(`${dateStr}T12:00:00`);
+          if (Number.isNaN(dt.getTime()) || dt < cutoff) continue;
+
+          const desc = decodeHtmlEntities(html.match(/name=["']description["']\s+content=["']([^"']+)["']/i)?.[1] || "");
+          // KMRadar descriptions: "...: <date>, <City> (<Province>), <distance>..."
+          const locMatch = desc.match(/,\s*([^,()]+?)\s*\(([A-Za-z?????????????? ]{2,50})\)\s*(?:,|$)/);
+          const city = locMatch ? decodeHtmlEntities(locMatch[1].trim()) : "";
+          const province = locMatch ? normalizeProvince(locMatch[2].trim()) : detectProvince(`${h1} ${desc}`);
+
+          const distance = parseDistanceFromText(`${h1} ${desc}`) || (/(\d+\s*k)\b/i.exec(`${h1} ${desc}`)?.[1]?.toLowerCase().replace(/\s*k/, " km")) || undefined;
+          const type = detectRaceType(`${h1} ${desc}`, distance);
+          const location = city || province || "Por determinar";
+
+          // Only trust explicit ? prices; avoid matching distances like "10K"
+          const priceMatch = desc.match(/(\d+(?:[.,]\d+)?)\s*?/) || html.match(/Precio[^\d?]{0,60}(\d+(?:[.,]\d+)?)\s*?/i);
+          const price = /\bgratis\b/i.test(`${desc} ${html.slice(0, 2000)}`) ? "Gratis" : (priceMatch ? `${priceMatch[1].replace(",", ".")} ?` : undefined);
+
+          races.push({
+            name: h1,
+            type,
+            distance,
+            location,
+            province: province || "Otra",
+            date: dateStr,
+            url,
+            description: desc || undefined,
+            price,
+            city: city || undefined,
+          });
+        } catch {
+          // ignore single race failure
+        }
+      }
+    }
+
+    const workers = Array.from({ length: Math.min(concurrency, list.length) }, () => worker());
+    await Promise.all(workers);
+  } catch (error) {
+    console.error("Error scraping KMRadar:", error);
+  }
+
+  return races;
+}
 export async function scrapeFromCarrerasPopulares(): Promise<ScrapedRace[]> {
   const races: ScrapedRace[] = [];
 
@@ -1413,6 +1716,8 @@ const sources = [
   { key: "kronoak", label: "Kronoak", scrape: scrapeFromKronoak },
   { key: "monrasin", label: "Monrasin", scrape: scrapeFromMonrasin },
   { key: "faa", label: "FAA Aragón", scrape: scrapeFromFAA },
+  { key: "reko", label: "REKO", scrape: scrapeFromReko },
+  { key: "kmradar", label: "KMRadar", scrape: scrapeFromKMRadar },
 ] as const;
 
 export async function runAllScrapers(): Promise<ScrapeResult[]> {

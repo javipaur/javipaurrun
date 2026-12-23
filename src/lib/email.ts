@@ -68,6 +68,51 @@ export async function sendNewRacesAlert({
   }
 }
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[char] ?? char);
+}
+
+export async function sendReelDraftReady({
+  to,
+  draftId,
+  hook,
+  sourceLabel,
+}: {
+  to: string;
+  draftId: string;
+  hook: string;
+  sourceLabel: string | null;
+}) {
+  if (!resend) {
+    console.warn("RESEND_API_KEY not configured — skipping reel draft email");
+    return;
+  }
+
+  try {
+    await resend.emails.send({
+      from,
+      to,
+      subject: "🎬 Reel listo para revisar en RunHub",
+      html: `
+        <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:24px">
+          <h2 style="color:#f97316;margin:0 0 8px">RunHub Reels</h2>
+          <h1 style="font-size:20px;margin:0 0 16px">${escapeHtml(hook)}</h1>
+          <p style="color:#666;font-size:14px">Fuente: ${escapeHtml(sourceLabel ?? "sin fuente")}</p>
+          <a href="${absoluteUrl(SITE_URL, `admin/reels?draft=${draftId}`)}" style="display:inline-block;padding:12px 24px;background:#f97316;color:#fff;text-decoration:none;border-radius:8px;font-weight:600">Revisar y publicar</a>
+        </div>
+      `,
+    });
+  } catch (err) {
+    console.error("Error sending reel draft email:", err);
+  }
+}
+
 export async function sendRaceReminder({
   to,
   raceName,

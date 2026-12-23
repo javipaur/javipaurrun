@@ -10,6 +10,7 @@ const adminLinks = [
   { href: "/admin/scraping", label: "Scraping", icon: "🤖" },
   { href: "/admin/results", label: "Mis resultados", icon: "⏱️" },
   { href: "/admin/subscribers", label: "Suscriptores", icon: "📧" },
+  { href: "/admin/reels", label: "Reels", icon: "🎬" },
 ];
 
 export default async function AdminLayout({

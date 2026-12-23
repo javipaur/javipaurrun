@@ -49,7 +49,7 @@ export default function Header() {
               href={link.href}
               className={`px-3 py-2 text-[14px] font-semibold transition-colors rounded-lg ${
                 isActive(link.href)
-                  ? "text-action"
+                  ? "text-primary-light"
                   : "text-chalk/85 hover:text-chalk hover:bg-white/5"
               }`}
             >
@@ -73,7 +73,7 @@ export default function Header() {
 
         <Link
           href="/carreras"
-          className="hidden sm:inline-flex items-center gap-1.5 px-2 py-2 text-[13px] font-semibold text-chalk/85 hover:text-action transition-colors"
+          className="hidden sm:inline-flex items-center gap-1.5 px-2 py-2 text-[13px] font-semibold text-chalk/85 hover:text-primary-light transition-colors"
           title="Carreras por provincia"
         >
           <MapPin size={15} aria-hidden="true" />
@@ -130,7 +130,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={`rounded-lg px-3 py-2.5 text-[15px] font-semibold ${
-                  isActive(link.href) ? "text-action bg-white/5" : "text-chalk hover:bg-white/5"
+                  isActive(link.href) ? "text-primary-light bg-white/5" : "text-chalk hover:bg-white/5"
                 }`}
               >
                 {link.label}
@@ -167,7 +167,7 @@ export default function Header() {
             </div>
             <Link
               href="/admin"
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 font-display text-[16px] font-extrabold uppercase tracking-[0.03em] text-carbon"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-display text-[16px] font-extrabold uppercase tracking-[0.03em] text-carbon"
             >
               <User size={16} aria-hidden="true" />
               Entrar

@@ -11,16 +11,16 @@ const OUT_DIR = path.join(process.cwd(), "public", "icons");
 const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF4D00"/>
-      <stop offset="0.55" stop-color="#FF7A47"/>
-      <stop offset="1" stop-color="#FFB08C"/>
+      <stop offset="0" stop-color="#C9E85C"/>
+      <stop offset="0.55" stop-color="#AED76E"/>
+      <stop offset="1" stop-color="#8DBB70"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="62" height="62" rx="18" fill="url(#g)"/>
   <path d="M11 54 L28 16" stroke="white" stroke-opacity="0.32" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M23 56 L34 16" stroke="white" stroke-opacity="0.22" stroke-width="2.6" stroke-linecap="round"/>
   <rect x="45" y="10" width="9" height="44" rx="2" fill="white" fill-opacity="0.95"/>
-  <g fill="#FF4D00">
+  <g fill="#2D6545">
     <rect x="45" y="10" width="4.5" height="7.4" rx="1"/>
     <rect x="49.5" y="17.4" width="4.5" height="7.4" rx="1"/>
     <rect x="45" y="24.8" width="4.5" height="7.4" rx="1"/>

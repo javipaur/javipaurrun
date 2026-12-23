@@ -67,6 +67,8 @@ export function generateMetadata(): Metadata {
     },
     icons: {
       icon: [
+        { url: "/icons/icon-192.svg", sizes: "192x192", type: "image/svg+xml" },
+        { url: "/icons/icon-512.svg", sizes: "512x512", type: "image/svg+xml" },
         { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
         { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
       ],
@@ -81,7 +83,7 @@ export function generateMetadata(): Metadata {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0e0f12",
+  themeColor: "#14271f",
 };
 
 export default async function RootLayout({

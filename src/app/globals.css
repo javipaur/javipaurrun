@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 /* ============================================
-   RunHub — asfalto, papel y naranja de carrera
+   RunHub — bosque, lima y papel de ruta
    ============================================ */
 
 @theme inline {
-  --color-background: #f4f2ee;
-  --color-foreground: #0e0f12;
-  --color-primary: #c2410c;
-  --color-primary-dark: #9a3412;
-  --color-primary-light: #ff8a3d;
-  --color-primary-50: #fff1ea;
-  --color-primary-100: #ffd3bf;
-  --color-action: #ff5a1f;
-  --color-carbon: #0e0f12;
-  --color-carbon-line: #2e3139;
-  --color-chalk: #f4f2ee;
-  --color-warm: #fff1ea;
-  --color-warm-line: #ffd3bf;
+  --color-background: #f4f7f1;
+  --color-foreground: #17261e;
+  --color-primary: #2d6545;
+  --color-primary-dark: #214b33;
+  --color-primary-light: #daf18a;
+  --color-primary-50: #f1f8dd;
+  --color-primary-100: #dfefb2;
+  --color-action: #2d6545;
+  --color-accent: #c9e85c;
+  --color-carbon: #14271f;
+  --color-carbon-line: #34463b;
+  --color-chalk: #f4f7f1;
+  --color-warm: #f1f6dc;
+  --color-warm-line: #d3e2a8;
   --color-surface: #ffffff;
-  --color-surface-hover: #f6f5f2;
-  --color-surface-secondary: #f6f5f2;
-  --color-border: #e4e1da;
-  --color-border-light: #ece9e3;
-  --color-text-primary: #0e0f12;
-  --color-text-secondary: #3a3e47;
-  --color-text-tertiary: #5a5e66;
+  --color-surface-hover: #f3f6ef;
+  --color-surface-secondary: #edf2e9;
+  --color-border: #d8e0d4;
+  --color-border-light: #e6ebe2;
+  --color-text-primary: #17261e;
+  --color-text-secondary: #405148;
+  --color-text-tertiary: #68766d;
   --color-success: #166534;
   --color-error: #b91c1c;
 
   /* Códigos de disciplina: son leyenda funcional, no decoración. */
-  --color-asfalto: #0e0f12;
+  --color-asfalto: #14271f;
   --color-mediamaraton: #6d3bd1;
   --color-maraton: #c62f1f;
   --color-trail: #0f7a55;
@@ -45,11 +46,11 @@
   --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --shadow-sm: 0 1px 2px -1px rgb(14 15 18 / 0.12);
-  --shadow-md: 0 6px 18px -12px rgb(14 15 18 / 0.28);
-  --shadow-lg: 0 12px 28px -16px rgb(14 15 18 / 0.32);
-  --shadow-xl: 0 20px 40px -20px rgb(14 15 18 / 0.36);
-  --shadow-glow: 0 4px 14px -6px rgb(255 90 31 / 0.4);
+  --shadow-sm: 0 1px 2px -1px rgb(20 39 31 / 0.12);
+  --shadow-md: 0 6px 18px -12px rgb(20 39 31 / 0.28);
+  --shadow-lg: 0 12px 28px -16px rgb(20 39 31 / 0.32);
+  --shadow-xl: 0 20px 40px -20px rgb(20 39 31 / 0.36);
+  --shadow-glow: 0 4px 14px -6px rgb(201 232 92 / 0.42);
 
   --radius-sm: 0.625rem;
   --radius-md: 0.875rem;
@@ -71,20 +72,21 @@ body {
 
 .dark body,
 body.dark {
-  --color-background: #0e0f12;
-  --color-foreground: #f4f2ee;
-  --color-primary: #ff8a3d;
-  --color-primary-dark: #ff5a1f;
-  --color-primary-50: #2a1a13;
-  --color-primary-100: #3d2418;
-  --color-surface: #191b21;
-  --color-surface-hover: #22252d;
-  --color-surface-secondary: #22252d;
-  --color-border: #2e3139;
-  --color-border-light: #24262e;
-  --color-text-primary: #f4f2ee;
-  --color-text-secondary: #d0cdc6;
-  --color-text-tertiary: #a3a29c;
+  --color-background: #111d16;
+  --color-foreground: #f4f7f1;
+  --color-primary: #c3df78;
+  --color-primary-dark: #daf18a;
+  --color-primary-light: #daf18a;
+  --color-primary-50: #202f23;
+  --color-primary-100: #34452b;
+  --color-surface: #1a2a20;
+  --color-surface-hover: #22352a;
+  --color-surface-secondary: #1a2a20;
+  --color-border: #34463b;
+  --color-border-light: #293b30;
+  --color-text-primary: #f4f7f1;
+  --color-text-secondary: #d0dbd1;
+  --color-text-tertiary: #aab8ad;
 }
 
 /* Animaciones compartidas */
@@ -148,29 +150,29 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7c3ba;
+  background: #bac6b9;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9a958a;
+  background: #849587;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: #405447;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+  background: #586e5e;
 }
 
 /* Piezas heredadas por otras superficies: apuntan al nuevo acento. */
 .bg-brand-gradient {
-  background: #c2410c;
+  background: #2d6545;
 }
 
 .text-brand-gradient {
-  color: #c2410c;
+  color: #2d6545;
 }
 
 .bg-surface-elevated {
@@ -179,20 +181,20 @@ html {
   border-radius: var(--radius-md);
 }
 
-/* Asfalto con resplandor de salida: la firma de las bandas principales */
+/* Verde nocturno con luz de ruta: la firma de las bandas principales */
 .bg-hero,
 .race-hero {
-  background-color: #0e0f12;
+  background-color: #14271f;
   background-image:
-    radial-gradient(ellipse 55% 70% at 82% 24%, rgb(255 90 31 / 0.30), transparent 68%),
-    radial-gradient(ellipse 45% 55% at 22% 98%, rgb(245 163 0 / 0.14), transparent 70%);
+    radial-gradient(ellipse 55% 70% at 82% 24%, rgb(201 232 92 / 0.2), transparent 68%),
+    radial-gradient(ellipse 45% 55% at 22% 98%, rgb(134 201 157 / 0.12), transparent 70%);
 }
 
 .dark .bg-hero,
 .dark .race-hero {
   background-image:
-    radial-gradient(ellipse 55% 70% at 82% 24%, rgb(255 90 31 / 0.22), transparent 68%),
-    radial-gradient(ellipse 45% 55% at 22% 98%, rgb(245 163 0 / 0.10), transparent 70%);
+    radial-gradient(ellipse 55% 70% at 82% 24%, rgb(201 232 92 / 0.16), transparent 68%),
+    radial-gradient(ellipse 45% 55% at 22% 98%, rgb(134 201 157 / 0.08), transparent 70%);
 }
 
 /* Cartón de carrera: línea fina en vez de sombra de producto */
@@ -204,24 +206,24 @@ html {
 }
 
 .card-premium:hover {
-  border-color: var(--color-action);
+  border-color: var(--color-accent);
 }
 
 .card-premium-hover {
-  border-left: 3px solid var(--color-action);
+  border-left: 3px solid var(--color-accent);
 }
 
-/* Botón de acción naranja con tinta de asfalto */
+/* Botón lima con tinta de bosque */
 .btn-primary {
   @apply inline-flex items-center gap-2 px-5 py-2.5 font-display text-[15px] font-extrabold uppercase tracking-[0.03em] transition-colors;
-  background: var(--color-action);
-  color: #0e0f12;
+  background: var(--color-accent);
+  color: var(--color-carbon);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:hover {
-  background: var(--color-primary-light);
+  background: #d7ef7a;
 }
 
 .btn-secondary {
@@ -247,18 +249,18 @@ html {
 }
 
 .chip:hover {
-  border-color: var(--color-action);
+  border-color: var(--color-accent);
   color: var(--color-primary);
 }
 
 .chip-active {
-  background: var(--color-action);
-  border-color: var(--color-action);
-  color: #0e0f12;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-carbon);
 }
 
 .chip-active:hover {
-  color: #0e0f12;
+  color: var(--color-carbon);
 }
 
 /* Campos redondeados sobre cartón */
@@ -272,8 +274,8 @@ html {
 
 .field:focus {
   outline: none;
-  border-color: var(--color-action);
-  box-shadow: 0 0 0 2px rgb(255 90 31 / 0.22);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgb(201 232 92 / 0.3);
 }
 
 ::placeholder {
@@ -327,7 +329,7 @@ html {
   flex-shrink: 0;
 }
 
-.type-ASFALTO { background: #fff1ea; color: #0e0f12; }
+.type-ASFALTO { background: #e8efe7; color: #14271f; }
 .type-MEDIA_MARATON { background: color-mix(in srgb, var(--color-mediamaraton) 12%, transparent); color: var(--color-mediamaraton); }
 .type-MARATON { background: color-mix(in srgb, var(--color-maraton) 12%, transparent); color: var(--color-maraton); }
 .type-TRAIL { background: color-mix(in srgb, var(--color-trail) 12%, transparent); color: var(--color-trail); }
@@ -338,7 +340,7 @@ html {
 .type-NATACION { background: color-mix(in srgb, var(--color-natacion) 12%, transparent); color: var(--color-natacion); }
 .type-HIBRIDO { background: color-mix(in srgb, var(--color-hibido) 12%, transparent); color: var(--color-hibido); }
 
-.dot-ASFALTO { background: #ff5a1f; }
+.dot-ASFALTO { background: var(--color-accent); }
 .dot-MEDIA_MARATON { background: var(--color-mediamaraton); }
 .dot-MARATON { background: var(--color-maraton); }
 .dot-TRAIL { background: var(--color-trail); }
@@ -350,7 +352,7 @@ html {
 .dot-HIBRIDO { background: var(--color-hibido); }
 
 a:focus-visible {
-  outline: 2px solid var(--color-action);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -359,7 +361,7 @@ input:focus-visible,
 button:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--color-action);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -373,7 +375,7 @@ select:focus-visible {
 
 .stats-card:hover {
   background: var(--color-surface-hover);
-  border-color: var(--color-action);
+  border-color: var(--color-accent);
 }
 
 /* ============================================
@@ -396,10 +398,10 @@ select:focus-visible {
   letter-spacing: -0.02em;
 }
 
-/* Campo naranja para bloques de acción */
+/* Campo lima para bloques de acción */
 .program-field {
-  background: var(--color-action);
-  color: #0e0f12;
+  background: var(--color-accent);
+  color: var(--color-carbon);
   border-radius: var(--radius-lg);
 }
 
@@ -417,7 +419,7 @@ select:focus-visible {
   color: #fff;
 }
 
-/* Badge de fecha: bloque de asfalto con día grande y mes en Barlow */
+/* Badge de fecha: bloque de bosque con día grande y mes en Barlow */
 .date-badge {
   display: flex;
   flex-direction: column;
@@ -427,8 +429,8 @@ select:focus-visible {
   height: 3.5rem;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #0e0f12;
-  color: #f4f2ee;
+  background: var(--color-carbon);
+  color: var(--color-chalk);
   line-height: 1;
 }
 
@@ -465,7 +467,7 @@ select:focus-visible {
   position: relative;
   background: var(--color-warm);
   border: 1px solid var(--color-warm-line);
-  border-left: 3px dashed var(--color-action);
+  border-left: 3px dashed var(--color-primary);
   border-radius: var(--radius-md);
   padding: 1.25rem;
 }
@@ -485,13 +487,13 @@ select:focus-visible {
 .animar-stub::before { top: -7px; }
 .animar-stub::after { bottom: -7px; }
 
-/* Pestaña de acción principal sobre fondos oscuros */
+/* Pestaña lima de acción principal sobre fondos oscuros */
 .ticket-tab {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--color-action);
-  color: #0e0f12;
+  background: var(--color-accent);
+  color: var(--color-carbon);
   font-family: var(--font-display), "Arial Narrow", sans-serif;
   font-weight: 800;
   font-size: 0.9375rem;

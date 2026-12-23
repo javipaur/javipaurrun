@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: runhub
+      POSTGRES_USER: runhub
+      POSTGRES_PASSWORD: runhub_dev_only
+    ports:
+      - "5433:5432"
+    volumes:
+      - runhub-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runhub -d runhub"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  runhub-postgres-data:

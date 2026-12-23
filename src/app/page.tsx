@@ -250,7 +250,7 @@ export default async function Home() {
                   className="card-premium flex items-center justify-between gap-2 px-4 py-3"
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <MapPin size={14} className="shrink-0 text-action" aria-hidden="true" />
+                    <MapPin size={14} className="shrink-0 text-primary" aria-hidden="true" />
                     <span className="truncate text-[14px] font-bold">{province.label}</span>
                   </span>
                   <span className="shrink-0 font-display text-[17px] font-extrabold tabular text-text-tertiary">

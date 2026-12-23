@@ -170,7 +170,7 @@ export default function RaceCard({ race, index = 0 }: RaceCardProps) {
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`Inscripción de ${race.name}`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-action text-carbon hover:bg-primary-light transition-colors"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-carbon hover:bg-primary-light transition-colors"
               >
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>

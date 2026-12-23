@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LocateFixed, MapPin, Navigation, ArrowRight } from "lucide-react";
+import { provinces } from "@/lib/utils";
+import { VISITOR_DISMISSED_KEY, VISITOR_LOCATION_KEY } from "@/lib/visitor-location";
 
 interface NearbyRace {
   id: string;
@@ -45,10 +47,12 @@ export default function NearbyRaces({
   const [status, setStatus] = useState<"idle" | "loading" | "granted" | "denied" | "unsupported">("idle");
   const [error, setError] = useState("");
 
-  function requestLocation() {
+  function requestLocation(opts?: { silent?: boolean }) {
     if (typeof window === "undefined" || !("geolocation" in navigator)) {
-      setStatus("unsupported");
-      setError("Tu navegador no soporta geolocalización.");
+      if (!opts?.silent) {
+        setStatus("unsupported");
+        setError("Tu navegador no soporta geolocalizaci?n.");
+      }
       return;
     }
     setStatus("loading");
@@ -58,15 +62,15 @@ export default function NearbyRaces({
     const fail = (msg: string) => {
       if (settled) return;
       settled = true;
-      setStatus("denied");
-      setError(msg);
+      setStatus(opts?.silent ? "idle" : "denied");
+      setError(opts?.silent ? "" : msg);
     };
 
     const watchdog = window.setTimeout(() => {
       if (settled) return;
       settled = true;
       setStatus("idle");
-      setError("No se pudo obtener tu ubicación. Permite el acceso a la ubicación (y usa HTTPS) e inténtalo de nuevo.");
+      if (!opts?.silent) setError("No se pudo obtener tu ubicaci?n. Permite el acceso a la ubicaci?n (y usa HTTPS) e int?ntalo de nuevo.");
     }, 12000);
 
     navigator.geolocation.getCurrentPosition(
@@ -74,20 +78,48 @@ export default function NearbyRaces({
         window.clearTimeout(watchdog);
         if (settled) return;
         settled = true;
-        setCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        const next = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        setCoords(next);
         setStatus("granted");
+        try {
+          const raw = localStorage.getItem(VISITOR_LOCATION_KEY);
+          const prev = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+          localStorage.setItem(VISITOR_LOCATION_KEY, JSON.stringify({ ...prev, ...next }));
+          localStorage.removeItem(VISITOR_DISMISSED_KEY);
+        } catch { /* ignore */ }
       },
       (err) => {
         window.clearTimeout(watchdog);
         fail(
           err?.code === 1
-            ? "Has denegado el acceso a la ubicación. Actívalo en tu navegador para ver carreras cerca de ti."
-            : "No se pudo obtener tu ubicación en este momento. Inténtalo de nuevo."
+            ? "Has denegado el acceso a la ubicaci?n. Act?valo en tu navegador para ver carreras cerca de ti."
+            : "No se pudo obtener tu ubicaci?n en este momento. Int?ntalo de nuevo."
         );
       },
-      { enableHighAccuracy: false, timeout: 10000 }
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
     );
   }
+
+  const autoAsked = useRef(false);
+  // Al acceder: reutiliza ubicaci?n guardada o pide permiso autom?ticamente.
+  useEffect(() => {
+    if (autoAsked.current) return;
+    autoAsked.current = true;
+    try {
+      if (localStorage.getItem(VISITOR_DISMISSED_KEY) === "1") return;
+      const raw = localStorage.getItem(VISITOR_LOCATION_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as { lat?: number; lng?: number };
+        if (typeof saved.lat === "number" && typeof saved.lng === "number") {
+          setCoords({ lat: saved.lat, lng: saved.lng });
+          setStatus("granted");
+          return;
+        }
+      }
+    } catch { /* ignore */ }
+    // Pide ubicaci?n al entrar (el navegador muestra el aviso de permiso).
+    requestLocation({ silent: true });
+  }, []);
 
   let sorted: { race: NearbyRace; km: number }[] = [];
   if (coords) {
@@ -115,18 +147,30 @@ export default function NearbyRaces({
             <div>
               <h3 className="font-bold text-gray-900 dark:text-white">Carreras cerca de ti</h3>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                {error || "Comparte tu ubicación para descubrir las carreras y eventos más próximos, de cualquier disciplina."}
+                {error || "Comparte tu ubicación o elige una provincia para encontrar tu próxima carrera."}
               </p>
             </div>
           </div>
-          <button
-            onClick={requestLocation}
-            disabled={status === "loading"}
-            className="btn-primary shrink-0 disabled:opacity-60"
-          >
-            <LocateFixed size={16} />
-            {status === "loading" ? "Localizando..." : "Usar mi ubicación"}
-          </button>
+          <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+            <button
+              onClick={() => requestLocation()}
+              disabled={status === "loading"}
+              className="btn-primary disabled:opacity-60"
+            >
+              <LocateFixed size={16} />
+              {status === "loading" ? "Localizando..." : "Usar mi ubicación"}
+            </button>
+            <form action="/calendario" method="GET" className="flex gap-2">
+              <label htmlFor="nearby-province" className="sr-only">Elige una provincia</label>
+              <select id="nearby-province" name="provincia" defaultValue="" required className="field min-w-0">
+                <option value="" disabled>Elige provincia</option>
+                {provinces.map((province) => (
+                  <option key={province} value={province}>{province}</option>
+                ))}
+              </select>
+              <button type="submit" className="btn-secondary shrink-0">Ver carreras</button>
+            </form>
+          </div>
         </div>
       )}
 

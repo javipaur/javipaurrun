@@ -61,6 +61,23 @@ GET {TU_URL}/api/cron/alerts
 últimas 48 h y envía un email a cada suscriptor cuya alerta (`provincia`, `comunidad`, `tipo`,
 rango de distancia) coincide con alguna de ellas.
 
+### Reels automáticos
+
+El flujo de Reels genera un borrador diario, lo renderiza a MP4 9:16 y avisa por email. No publica
+por sí solo: revisas el vídeo, la historia, la fuente y el caption en `/admin/reels`, y el botón
+**Publicar** envía el Reel a Instagram al instante.
+
+```
+GET {TU_URL}/api/cron/reel-drafts?key={CRON_SECRET}
+GET {TU_URL}/api/cron/reel-metrics?key={CRON_SECRET}
+```
+
+El primero crea y renderiza el borrador; el segundo recoge alcance, guardados y compartidos a las
+24 h. Para que la publicación funcione hacen falta `INSTAGRAM_ACCESS_TOKEN` e
+`INSTAGRAM_USER_ID` de una cuenta Business/Creator vinculada a Facebook, además de una URL HTTPS
+pública para los MP4 (`REEL_PUBLIC_BASE_URL` o `REEL_UPLOAD_URL`). Sin esas variables el flujo
+sigue generando y mostrando el borrador, pero Publicar devuelve un error accionable.
+
 ### Exportar a calendario (iCal)
 
 Desde el calendario se puede descargar un `.ics` con las carreras que se están viendo:
@@ -123,12 +140,36 @@ Ver `.env.example`:
 - `NEXT_PUBLIC_APP_URL` — URL pública de la aplicación.
 - `REDIS_URL` — bus del live realtime (sin ella, el seguimiento en vivo queda parcial).
 - `NEXT_PUBLIC_LIVE_URL` — URL del gateway realtime.
+- `REEL_REVIEW_EMAIL` — email que recibe el aviso cuando hay un borrador listo.
+- `REEL_STORAGE_DIR` / `REEL_PUBLIC_BASE_URL` — directorio y URL pública de los MP4 y portadas.
+- `REEL_UPLOAD_URL` — opcional; PUT firmada con `{filename}` para subir a R2/S3 u otro storage.
+- `INSTAGRAM_ACCESS_TOKEN` / `INSTAGRAM_USER_ID` — credenciales Graph API para publicar.
 
 ## Desarrollo
 
+### PostgreSQL local con Docker
+
+El proyecto usa PostgreSQL; SQLite no es compatible con el adaptador Prisma actual. Para levantar una base de datos aislada de desarrollo:
+
+```powershell
+npm run db:up
+$env:DATABASE_URL = "postgresql://runhub:runhub_dev_only@localhost:5433/runhub?schema=public"
+npm run db:push
+npm run dev
+```
+
+La base escucha en el puerto `5433`, espera a estar saludable y conserva sus datos en el volumen Docker `runhub-postgres-data`. Las credenciales incluidas son solo para desarrollo local; no las uses en producción. Puedes revisar el estado con `docker compose ps` y apagar el contenedor con `npm run db:down` (esto conserva el volumen).
+
+Para poblar la base con carreras procedentes de las fuentes configuradas en el importador, deja `DATABASE_URL` apuntando a Docker en esa misma terminal y ejecuta:
+
+```powershell
+npm run import:races
+```
+
+El importador ya sincroniza Sportmaniacs, RockTheSport, Buscametas, Lasterketak.eus y CarrerasPopulares. Los registros mantienen su fuente y URL; las propuestas manuales y datos de prueba no se mezclan con la importación.
+
 ```bash
 npm install
-npm run dev
 ```
 
 ## Producción

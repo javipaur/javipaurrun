@@ -4,7 +4,7 @@ import { dateParts, placeLabel } from "@/lib/program";
 import type { LedgerRace } from "./RaceLedger";
 
 /**
- * Portada de RunHub: asfalto con resplandor, H1 de carretera, buscador grande
+ * Portada de RunHub: verde bosque con luz lima, H1 de carretera, buscador grande
  * y acceso rápido a las búsquedas más frecuentes. No copia assets ni textos
  * de terceros; el dorsal decorativo se alimenta de datos reales del catálogo.
  */
@@ -71,12 +71,12 @@ export default function ProgramCover({
                   type="text"
                   name="buscar"
                   placeholder="Carrera, pueblo o provincia"
-                  className="h-14 w-full min-w-0 rounded-2xl border border-carbon-line bg-white/8 px-4 text-[15px] font-medium text-chalk placeholder:text-chalk/45 focus:border-action focus:outline-none sm:pl-11"
+                  className="h-14 w-full min-w-0 rounded-2xl border border-carbon-line bg-white/8 px-4 text-[15px] font-medium text-chalk placeholder:text-chalk/45 focus:border-accent focus:outline-none sm:pl-11"
                 />
               </div>
               <button
                 type="submit"
-                className="col-span-2 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-action px-8 font-display text-[18px] font-extrabold uppercase tracking-[0.04em] text-carbon transition-colors hover:bg-primary-light sm:col-span-1 sm:shrink-0"
+                className="col-span-2 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-accent px-8 font-display text-[18px] font-extrabold uppercase tracking-[0.04em] text-carbon transition-colors hover:bg-primary-light sm:col-span-1 sm:shrink-0"
               >
                 Buscar
               </button>
@@ -87,7 +87,7 @@ export default function ProgramCover({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex items-center rounded-pill border border-carbon-line bg-white/5 px-3.5 py-1.5 text-[13px] font-semibold text-chalk/90 transition-colors hover:border-action hover:text-chalk"
+                  className="inline-flex items-center rounded-pill border border-carbon-line bg-white/5 px-3.5 py-1.5 text-[13px] font-semibold text-chalk/90 transition-colors hover:border-accent hover:text-chalk"
                 >
                   {item.label}
                 </Link>
@@ -98,12 +98,12 @@ export default function ProgramCover({
           {/* Clúster original: dorsal de la próxima carrera + medallas */}
           {main && mainDate && (
             <div className="relative hidden min-w-0 lg:block" aria-hidden="true">
-              <div className="relative z-10 rotate-[3deg] rounded-[22px] border border-white/15 bg-[#191b21] p-6 shadow-xl">
+              <div className="relative z-10 rotate-[3deg] rounded-[22px] border border-white/15 bg-[#20352a] p-6 shadow-xl">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-light">
                     Próxima salida
                   </span>
-                  <span className="inline-flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-action text-carbon">
+                  <span className="inline-flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-accent text-carbon">
                     <span className="font-display text-[26px] font-extrabold leading-[0.9]">{mainDate.day}</span>
                     <span className="font-display text-[11px] font-extrabold uppercase tracking-[0.08em]">
                       {mainDate.month}
@@ -123,14 +123,14 @@ export default function ProgramCover({
                   <Link
                     href={`/carrera/${main.slug}`}
                     tabIndex={-1}
-                    className="inline-flex items-center gap-1 text-[12px] font-bold text-action"
+                    className="inline-flex items-center gap-1 text-[12px] font-bold text-primary-light"
                   >
                     Ver ficha <ArrowUpRight size={13} />
                   </Link>
                 </div>
               </div>
 
-              <div className="absolute -bottom-8 -left-8 z-20 flex h-24 w-24 rotate-[-14deg] items-center justify-center rounded-full border-4 border-[#ff8a3d] bg-gradient-to-br from-[#ffd3bf] to-[#ff5a1f] shadow-lg">
+              <div className="absolute -bottom-8 -left-8 z-20 flex h-24 w-24 rotate-[-14deg] items-center justify-center rounded-full border-4 border-[#daf18a] bg-gradient-to-br from-[#f1f6dc] to-[#c9e85c] shadow-lg">
                 <span className="font-display text-[22px] font-extrabold uppercase leading-none text-carbon">
                   RUN
                   <br />

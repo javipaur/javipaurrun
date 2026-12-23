@@ -26,49 +26,49 @@ export default async function Footer({ lastSync }: { lastSync?: Date | null }) {
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-light">Disciplinas</p>
             <ul className="mt-4 space-y-2.5 text-[13px] font-medium text-chalk/80">
-              <li><Link href="/carreras/tipo/running" className="hover:text-action transition-colors">Running</Link></li>
-              <li><Link href="/carreras/tipo/trail" className="hover:text-action transition-colors">Trail</Link></li>
-              <li><Link href="/carreras/tipo/media-maraton" className="hover:text-action transition-colors">Media maratón</Link></li>
-              <li><Link href="/carreras/tipo/maraton" className="hover:text-action transition-colors">Maratón</Link></li>
-              <li><Link href="/carreras/tipo/ciclismo" className="hover:text-action transition-colors">Ciclismo</Link></li>
-              <li><Link href="/carreras/tipo/triatlon" className="hover:text-action transition-colors">Triatlón</Link></li>
-              <li><Link href="/carreras/tipo/natacion" className="hover:text-action transition-colors">Natación</Link></li>
-              <li><Link href="/carreras/tipo/hibridos" className="hover:text-action transition-colors">Híbridos</Link></li>
+              <li><Link href="/carreras/tipo/running" className="hover:text-primary-light transition-colors">Running</Link></li>
+              <li><Link href="/carreras/tipo/trail" className="hover:text-primary-light transition-colors">Trail</Link></li>
+              <li><Link href="/carreras/tipo/media-maraton" className="hover:text-primary-light transition-colors">Media maratón</Link></li>
+              <li><Link href="/carreras/tipo/maraton" className="hover:text-primary-light transition-colors">Maratón</Link></li>
+              <li><Link href="/carreras/tipo/ciclismo" className="hover:text-primary-light transition-colors">Ciclismo</Link></li>
+              <li><Link href="/carreras/tipo/triatlon" className="hover:text-primary-light transition-colors">Triatlón</Link></li>
+              <li><Link href="/carreras/tipo/natacion" className="hover:text-primary-light transition-colors">Natación</Link></li>
+              <li><Link href="/carreras/tipo/hibridos" className="hover:text-primary-light transition-colors">Híbridos</Link></li>
             </ul>
           </div>
 
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-light">Provincias</p>
             <ul className="mt-4 space-y-2.5 text-[13px] font-medium text-chalk/80">
-              <li><Link href="/carreras/alava" className="hover:text-action transition-colors">Álava/Araba</Link></li>
-              <li><Link href="/carreras/bizkaia" className="hover:text-action transition-colors">Bizkaia</Link></li>
-              <li><Link href="/carreras/gipuzkoa" className="hover:text-action transition-colors">Gipuzkoa</Link></li>
-              <li><Link href="/carreras/cantabria" className="hover:text-action transition-colors">Cantabria</Link></li>
-              <li><Link href="/carreras/burgos" className="hover:text-action transition-colors">Burgos</Link></li>
-              <li><Link href="/carreras/navarra" className="hover:text-action transition-colors">Navarra</Link></li>
-              <li><Link href="/carreras" className="hover:text-action transition-colors">Todas las provincias</Link></li>
+              <li><Link href="/carreras/alava" className="hover:text-primary-light transition-colors">Álava/Araba</Link></li>
+              <li><Link href="/carreras/bizkaia" className="hover:text-primary-light transition-colors">Bizkaia</Link></li>
+              <li><Link href="/carreras/gipuzkoa" className="hover:text-primary-light transition-colors">Gipuzkoa</Link></li>
+              <li><Link href="/carreras/cantabria" className="hover:text-primary-light transition-colors">Cantabria</Link></li>
+              <li><Link href="/carreras/burgos" className="hover:text-primary-light transition-colors">Burgos</Link></li>
+              <li><Link href="/carreras/navarra" className="hover:text-primary-light transition-colors">Navarra</Link></li>
+              <li><Link href="/carreras" className="hover:text-primary-light transition-colors">Todas las provincias</Link></li>
             </ul>
           </div>
 
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-light">Explorar</p>
             <ul className="mt-4 space-y-2.5 text-[13px] font-medium text-chalk/80">
-              <li><Link href="/calendario" className="hover:text-action transition-colors">Calendario</Link></li>
-              <li><Link href="/blog" className="hover:text-action transition-colors">Blog</Link></li>
-              <li><Link href="/about" className="hover:text-action transition-colors">Sobre RunHub</Link></li>
-              <li><Link href="/calculadora-ritmo" className="hover:text-action transition-colors">Calculadora de ritmo</Link></li>
-              <li><Link href="/ranking" className="hover:text-action transition-colors">Ranking</Link></li>
-              <li><Link href="/comparar" className="hover:text-action transition-colors">Comparador</Link></li>
-              <li><Link href="/completitud" className="hover:text-action transition-colors">Completitud de datos</Link></li>
-              <li><Link href="/enviar-carrera" className="hover:text-action transition-colors">Enviar una carrera</Link></li>
-              <li><Link href="/auth/register" className="hover:text-action transition-colors">Crear cuenta</Link></li>
-              <li><Link href="/admin" className="hover:text-action transition-colors">Panel admin</Link></li>
+              <li><Link href="/calendario" className="hover:text-primary-light transition-colors">Calendario</Link></li>
+              <li><Link href="/blog" className="hover:text-primary-light transition-colors">Blog</Link></li>
+              <li><Link href="/about" className="hover:text-primary-light transition-colors">Sobre RunHub</Link></li>
+              <li><Link href="/calculadora-ritmo" className="hover:text-primary-light transition-colors">Calculadora de ritmo</Link></li>
+              <li><Link href="/ranking" className="hover:text-primary-light transition-colors">Ranking</Link></li>
+              <li><Link href="/comparar" className="hover:text-primary-light transition-colors">Comparador</Link></li>
+              <li><Link href="/completitud" className="hover:text-primary-light transition-colors">Completitud de datos</Link></li>
+              <li><Link href="/enviar-carrera" className="hover:text-primary-light transition-colors">Enviar una carrera</Link></li>
+              <li><Link href="/auth/register" className="hover:text-primary-light transition-colors">Crear cuenta</Link></li>
+              <li><Link href="/admin" className="hover:text-primary-light transition-colors">Panel admin</Link></li>
               <li>
                 <Link
                   href="https://github.com/javipaur/javipaurrun"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-action transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-primary-light transition-colors"
                 >
                   Código fuente <ArrowUpRight size={13} aria-hidden="true" />
                 </Link>
